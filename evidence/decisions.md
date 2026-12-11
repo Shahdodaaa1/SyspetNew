@@ -97,10 +97,52 @@ Choice: Use a temporary threshold.
 
 Reason: I did not want to fill my laptop's disk just to test a warning. I used real readings and kept the original threshold at 20%.
 
-### 11. Pet Design
+## Brain Decisions
 
-Options: A cat or a unicorn.
+### Decision 11: Prediction Method
 
-Choice: Lumi the unicorn.
+Options: Moving average or linear regression.
 
-Reason: I wanted a cute and different creature that makes system monitoring more interesting.
+Choice: Linear regression.
+
+Reason: I wanted to predict future values using the direction of recent readings, not just calculate their average.
+
+### Decision 12: Normal Behavior
+
+Options: Average all historical readings or average readings within safe limits.
+
+Choice: Average readings within safe limits.
+
+Reason: High stress readings could make abnormal system activity look normal.
+
+### Decision 13: Trend Window
+
+Options: Five minutes or fifteen minutes.
+
+Choice: Fifteen minutes.
+
+Reason: I wanted to use more recent readings instead of depending on a short period of system activity.
+
+### Decision 14: Time Gaps
+
+Options: Use all readings inside the trend window or use only continuous readings.
+
+Choice: Use continuous readings with a maximum gap of 60 seconds.
+
+Reason: I noticed that some readings were separated by long periods when the monitor was stopped. Using them together could produce a misleading trend.
+
+### Decision 15: Insufficient Data
+
+Options: Return Happy or return Unknown when there is not enough data and no identified risk.
+
+Choice: Unknown.
+
+Reason: I cannot assume that the system will be healthy without enough information.
+
+### Decision 16: Prediction Limits
+
+Options: Use calculated values directly or restrict them to valid ranges.
+
+Choice: Keep percentages between 0 and 100 and prevent negative predictions.
+
+Reason: CPU usage, memory usage and disk free percentages cannot exceed 100%. Load average is not a percentage, so it does not have the same upper limit.

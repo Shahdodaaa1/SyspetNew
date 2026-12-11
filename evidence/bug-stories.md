@@ -27,3 +27,37 @@ The project filesystem did not support the fallocate operation.
 
 ### Fix
 I removed the empty file and used dd instead. The file was created successfully, and the monitor detected the change in disk free space.
+## Bug 3: Prediction Using Disconnected Readings
+
+### Problem
+
+During Brain testing, the prediction used readings that were separated by long time gaps.
+
+Some readings had gaps of 303 seconds and 99 seconds.
+
+### What I Thought
+
+I initially thought that having enough readings within the trend window was sufficient for prediction.
+
+### Actual Cause
+
+The monitor had been stopped and restarted. The Brain was using readings from separate monitoring sessions in the same trend calculation.
+
+### Fix
+
+I added a maximum allowed gap of 60 seconds between valid readings.
+
+When a larger gap is detected, the Brain starts calculating the trend from the newer readings.
+
+### Result
+
+The Brain returned Unknown when there was not enough continuous data.
+
+After collecting enough continuous readings, it successfully returned Happy during normal usage and Worried during CPU stress.
+
+### Evidence
+
+- evidence/brain-tests/cpu-trend-input.csv
+- evidence/brain-tests/time-gap-prediction.txt
+- evidence/brain-tests/final-live-prediction.txt
+- evidence/brain-tests/final-worried-prediction.txt
