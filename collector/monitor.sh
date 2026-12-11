@@ -21,6 +21,7 @@ INTERVAL=5
 CPU_LIMIT=70
 MEMORY_LIMIT=80
 DISK_LIMIT=20
+LOAD_LIMIT=8.0
 ZOMBIE_LIMIT=1
 
 HISTORY="$SCRIPT_DIR/history.csv"
@@ -100,6 +101,13 @@ check_thresholds() {
         update_alert cpu \
             "$(awk -v x="$cpu" -v l="$CPU_LIMIT" 'BEGIN {print (x >= l)}')" \
             "Tired: CPU usage is $cpu%"
+    fi
+
+    # Load average warning
+    if [[ "$load" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+        update_alert load \
+            "$(awk -v x="$load" -v l="$LOAD_LIMIT" 'BEGIN {print (x >= l)}')" \
+            "Tired: WSL load average is $load"
     fi
 
     # Memory warning
