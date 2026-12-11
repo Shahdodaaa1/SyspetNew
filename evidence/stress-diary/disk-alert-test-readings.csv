@@ -1,0 +1,4 @@
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count
+1797001187,26,41.32,53.37,0.03,734834637,89505412,0
+1797001202,27,41.01,53.37,0.03,734873340,89554033,0
+1797001215,19,40.76,53.37,0.02,734886374,89586390,0

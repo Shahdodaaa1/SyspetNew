@@ -1,0 +1,8 @@
+# Runtime files
+collector/history.csv
+collector/alerts.log
+
+# Temporary files
+*.tmp
+*~
+collector/monitor.lock
