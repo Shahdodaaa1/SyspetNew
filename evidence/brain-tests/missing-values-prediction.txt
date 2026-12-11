@@ -1,0 +1,23 @@
+===== SysPet Brain =====
+Prediction horizon: 30 minutes
+Trend window: 15 minutes
+
+Note: Latest reading is old.
+This prediction uses historical data.
+
+===== Normal Baseline =====
+Normal - CPU Usage: Unavailable
+Normal - Memory Usage: 46.24
+Normal - Disk Free: 53.47
+Normal - Load Average: 1.32
+
+===== Recent Trend =====
+CPU Usage: Insufficient recent data
+Memory Usage: 46.50 -> 48.66
+Disk Free: 53.47 -> 53.47
+Load Average: 6.93 -> 33.69
+Risk: Load Average predicted 33.69 (limit 8.00)
+
+===== Final Prediction =====
+Predicted Mood: Worried
+Reason: Recent trends predict a threshold violation.
