@@ -6,3 +6,8 @@ collector/alerts.log
 *.tmp
 *~
 collector/monitor.lock
+
+# Generated GUI data
+web/status.json
+web/alerts.json
+web/prediction.json
