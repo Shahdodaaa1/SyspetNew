@@ -91,6 +91,10 @@ END {
         newsum=0
         newcount=0
         oldtime=0
+        earlysum=0
+        earlycount=0
+        latesum=0
+        latecount=0
         newtime=0
 
         for(i=start;i<=n;i++) {
@@ -108,6 +112,13 @@ END {
             } else {
                 newsum+=v
                 newtime+=time[i]
+                if(time[i]<latest-60) {
+                    earlysum+=v
+                    earlycount++
+                } else {
+                    latesum+=v
+                    latecount++
+                }
                 newcount++
             }
         }
@@ -152,6 +163,19 @@ END {
         else
             risk=(value[n,c]<limit[c] &&
                   trend>0 && predicted>=limit[c])
+
+        if(earlycount<3 || latecount<3) {
+            print "Reason: Insufficient recent trend confirmation."
+            continue
+        }
+
+        shorttrend=latesum/latecount-earlysum/earlycount
+        printf "Recent direction: %.4f\n",shorttrend
+
+        if(c==4 && shorttrend>=0)
+            risk=0
+        if(c!=4 && shorttrend<=0)
+            risk=0
 
         if(risk) {
             worried=1
