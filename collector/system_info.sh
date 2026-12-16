@@ -1,167 +1,181 @@
 #!/bin/bash
+
 set -o pipefail
 export LC_ALL=C
 
-# SysPet - Lumi
-# Collect real system readings
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || exit 1
+HISTORY="$DIR/history.csv"
 
-timestamp=$(date +%s) || exit 1
+# 1. CPU usage
+cpu_sample() {
+    awk '/^cpu / {
+        total=0
+        for(i=2;i<=9;i++) total+=$i
+        printf "%.0f %.0f\n",total,$5+$6
+    }' /proc/stat
+}
 
-echo "===== Lumi System Info ====="
-echo "Date: $(date)"
-echo "Timestamp: $timestamp"
+cpu="NA"
 
-# Collect Windows readings in one PowerShell call
-windows_data=$(powershell.exe -NoProfile -NonInteractive -Command '
-$ErrorActionPreference = "Stop"
-[System.Threading.Thread]::CurrentThread.CurrentCulture = [System.Globalization.CultureInfo]::InvariantCulture
+if read -r total1 idle1 < <(cpu_sample); then
+    sleep 1
 
-$cpu = "NA"
-$memory = "NA"
-$disk = "NA"
-$rx = "NA"
-$tx = "NA"
-
-# CPU usage
-try {
-    $processor = Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor |
-        Where-Object Name -eq "_Total"
-
-    if ($null -ne $processor.PercentProcessorTime) {
-        $cpu = $processor.PercentProcessorTime
-    }
-} catch {}
-
-# Memory usage
-try {
-    $os = Get-CimInstance Win32_OperatingSystem
-
-    if ($os.TotalVisibleMemorySize -gt 0 -and
-        $null -ne $os.FreePhysicalMemory) {
-        $memory = [math]::Round(
-            (1 - $os.FreePhysicalMemory / $os.TotalVisibleMemorySize) * 100, 2
-        )
-    }
-} catch {}
-
-# Disk free space
-try {
-    $drive = Get-CimInstance Win32_LogicalDisk |
-        Where-Object DeviceID -eq "C:"
-
-    if ($drive.Size -gt 0 -and $null -ne $drive.FreeSpace) {
-        $disk = [math]::Round(
-            ($drive.FreeSpace / $drive.Size) * 100, 2
-        )
-    }
-} catch {}
-
-# Network statistics
-try {
-    $adapters = Get-NetAdapter -Physical |
-        Where-Object Status -eq "Up"
-
-    if ($adapters) {
-        $stats = $adapters | Get-NetAdapterStatistics
-
-        if ($stats) {
-            $received = ($stats | Measure-Object ReceivedBytes -Sum).Sum
-            $sent = ($stats | Measure-Object SentBytes -Sum).Sum
-
-            if ($null -ne $received) {
-                $rx = $received
-            }
-
-            if ($null -ne $sent) {
-                $tx = $sent
-            }
-        }
-    }
-} catch {}
-
-"$cpu,$memory,$disk,$rx,$tx"
-' | tr -d '\r') || windows_data="NA,NA,NA,NA,NA"
-
-# Separate Windows readings
-if [[ "$windows_data" =~ ^[^,]+,[^,]+,[^,]+,[^,]+,[^,]+$ ]]; then
-    IFS=',' read -r cpu memory disk rx tx <<< "$windows_data"
-else
-    cpu="NA"
-    memory="NA"
-    disk="NA"
-    rx="NA"
-    tx="NA"
+    if read -r total2 idle2 < <(cpu_sample); then
+        cpu=$(awk -v t1="$total1" -v t2="$total2" \
+                  -v i1="$idle1" -v i2="$idle2" '
+        BEGIN {
+            if(t2>t1)
+                printf "%.2f",100*(1-(i2-i1)/(t2-t1))
+            else
+                print "NA"
+        }')
+    fi
 fi
 
-# Validate percentage readings
-validate_percent() {
-    local value="$1"
-
-    if [[ "$value" =~ ^[0-9]+(\.[0-9]+)?$ ]] &&
-       awk -v x="$value" 'BEGIN {exit !(x >= 0 && x <= 100)}'; then
-        echo "$value"
+# 2. Memory usage
+memory=$(awk '
+/^MemTotal:/ {total=$2}
+/^MemAvailable:/ {available=$2; found=1}
+END {
+    if(total>0 && found)
+        printf "%.2f",100*(total-available)/total
     else
-        echo "NA"
-    fi
+        print "NA"
+}' /proc/meminfo) || memory="NA"
+
+# 3. Disk free space
+disk=$(df -P / | awk '
+NR==2 {
+    if($2>0)
+        printf "%.2f",100*$4/$2
+    else
+        print "NA"
+}') || disk="NA"
+
+# 4. Load average
+load=$(awk '{print $1}' /proc/loadavg) || load="NA"
+
+# 5 and 6. Network received and transmitted bytes
+network=$(awk '
+NR>2 && $1!="lo:" {
+    rx+=$2
+    tx+=$10
+    found=1
+}
+END {
+    if(found)
+        printf "%.0f %.0f",rx,tx
+    else
+        print "NA NA"
+}' /proc/net/dev) || network="NA NA"
+
+read -r rx tx <<< "$network"
+
+# 7. Zombie processes
+zombies=$(ps -eo stat= | awk '
+$1 ~ /^Z/ {count++}
+END {print count+0}
+') || zombies="NA"
+
+# 8. Real CPU temperature
+read_cpu_temperature() {
+    local zone type raw hw name label input
+
+    for zone in /sys/class/thermal/thermal_zone*; do
+        [[ -r "$zone/type" && -r "$zone/temp" ]] || continue
+
+        read -r type < "$zone/type" || continue
+
+        case "$type" in
+            x86_pkg_temp|cpu-thermal|cpu_thermal)
+                read -r raw < "$zone/temp" || continue
+
+                if [[ "$raw" =~ ^-?[0-9]+$ ]]; then
+                    awk -v t="$raw" 'BEGIN {printf "%.2f\n",t/1000}'
+                    return
+                fi
+                ;;
+        esac
+    done
+
+    for hw in /sys/class/hwmon/hwmon*; do
+        [[ -r "$hw/name" ]] || continue
+
+        read -r name < "$hw/name" || continue
+
+        case "$name" in
+            coretemp|k10temp|zenpower)
+                for input in "$hw"/temp*_input; do
+                    [[ -r "$input" ]] || continue
+
+                    label="${input%_input}_label"
+                    [[ -r "$label" ]] || continue
+                    read -r type < "$label" || continue
+
+                    case "$type" in
+                        "Package id "*|Tdie)
+                            read -r raw < "$input" || continue
+
+                            if [[ "$raw" =~ ^-?[0-9]+$ ]]; then
+                                awk -v t="$raw" 'BEGIN {printf "%.2f\n",t/1000}'
+                                return
+                            fi
+                            ;;
+                    esac
+                done
+                ;;
+        esac
+    done
+
+    echo "NA"
+}
+
+temperature=$(read_cpu_temperature)
+
+# Validate percentages
+validate_percent() {
+    awk -v x="$1" 'BEGIN {
+        if(x ~ /^[0-9]+(\.[0-9]+)?$/ && x>=0 && x<=100)
+            print x
+        else
+            print "NA"
+    }'
 }
 
 cpu=$(validate_percent "$cpu")
 memory=$(validate_percent "$memory")
 disk=$(validate_percent "$disk")
 
-# Display percentage readings
-show_percent() {
-    if [[ "$2" == "NA" ]]; then
-        echo "$1: NA"
-    else
-        echo "$1: $2%"
-    fi
-}
+# Timestamp after collecting readings
+timestamp=$(date +%s) || exit 1
 
-show_percent "CPU Usage" "$cpu"
-show_percent "Memory Usage" "$memory"
-show_percent "Disk Free" "$disk"
-# Load average from WSL
-load=$(awk '{print $1}' /proc/loadavg) || load="NA"
+# CSV format
+header="timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c"
 
-if ! [[ "$load" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
-    load="NA"
-fi
-
-echo "Load Average: $load"
-
-# Validate network statistics
-if ! [[ "$rx" =~ ^[0-9]+$ ]]; then
-    rx="NA"
-fi
-
-if ! [[ "$tx" =~ ^[0-9]+$ ]]; then
-    tx="NA"
-fi
-
-echo "Network Received: $rx bytes"
-echo "Network Sent: $tx bytes"
-
-# Zombie processes from WSL
-zombies=$(ps -eo stat= | awk '$1 ~ /^Z/ {count++} END {print count+0}') || zombies="NA"
-
-if ! [[ "$zombies" =~ ^[0-9]+$ ]]; then
-    zombies="NA"
-fi
-
-echo "Zombie Processes: $zombies"
-
-# Save readings to CSV
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || exit 1
-history="$SCRIPT_DIR/history.csv"
-
-if [ ! -s "$history" ]; then
-    echo "timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count" > "$history" || exit 1
-fi
-
-if echo "$timestamp,$cpu,$memory,$disk,$load,$rx,$tx,$zombies" >> "$history"; then
-    echo "Reading saved to history.csv"
-else
-    echo "Error: Could not save reading" >&2
+if [[ ! -s "$HISTORY" ]]; then
+    printf '%s\n' "$header" > "$HISTORY" || exit 1
+elif [[ "$(head -n 1 "$HISTORY")" != "$header" ]]; then
+    echo "Error: Incompatible CSV header." >&2
     exit 1
 fi
+
+# Save one real reading
+printf '%s\n' \
+"$timestamp,$cpu,$memory,$disk,$load,$rx,$tx,$zombies,$temperature" \
+>> "$HISTORY" || exit 1
+
+# Display system information
+echo "===== Lumi System Information ====="
+echo "Date: $(date)"
+echo "Username: $(whoami)"
+echo "Hostname: $(hostname)"
+echo "Timestamp: $timestamp"
+echo "CPU Usage (%): $cpu"
+echo "Memory Usage (%): $memory"
+echo "Disk Free (%): $disk"
+echo "Load Average: $load"
+echo "Network RX (bytes): $rx"
+echo "Network TX (bytes): $tx"
+echo "Zombie Processes: $zombies"
+echo "CPU Temperature (C): $temperature"
+echo "Reading saved to history.csv"
