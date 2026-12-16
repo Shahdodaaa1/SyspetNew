@@ -1,223 +1,173 @@
 #!/bin/bash
 
-# SysPet - Brain
-# Predict system conditions for the next 30 minutes
-
 export LC_ALL=C
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || exit 1
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HISTORY="${1:-$DIR/../collector/history.csv}"
 
-HISTORY="${1:-$SCRIPT_DIR/../collector/history.csv}"
-
-if [ ! -s "$HISTORY" ]; then
-    echo "Prediction unavailable: No history data."
+if [[ ! -s "$HISTORY" ]]; then
+    echo "Brain: No history available."
     exit 1
 fi
 
-awk -F',' -v now="$(date +%s)" '
+awk -F',' '
 BEGIN {
-    horizon = 1800
-    window = 900
-    max_gap = 60
+    horizon=1800
+    window=900
+    recent=300
+    max_gap=60
 
-    name[2] = "CPU Usage"
-    name[3] = "Memory Usage"
-    name[4] = "Disk Free"
-    name[5] = "Load Average"
+    name[2]="CPU usage"
+    name[3]="Memory usage"
+    name[4]="Disk free space"
+    name[5]="Load average"
+    name[9]="CPU temperature"
 
-    limit[2] = 70
-    limit[3] = 80
-    limit[4] = 20
-    limit[5] = 8
+    limit[2]=70
+    limit[3]=80
+    limit[4]=20
+    limit[5]=8
+    limit[9]=85
 }
 
-NR > 1 && NF == 8 && $1 ~ /^[0-9]+$/ {
-    timestamp = $1 + 0
+NR==1 {
+    if ($0!="timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c") {
+        invalid=1
+        exit
+    }
+    next
+}
 
-    if (timestamp > latest)
-        latest = timestamp
+NF==9 && $1~/^[0-9]+$/ {
+    if (n>0 && $1<=time[n])
+        next
 
-    for (i = 2; i <= 5; i++) {
-        if ($i ~ /^[0-9]+(\.[0-9]+)?$/) {
-            value = $i + 0
+    n++
+    time[n]=$1
 
-            if (i <= 4 && value > 100)
-                continue
-
-            if (i == 4 ? value > limit[i] : value < limit[i]) {
-                total[i] += value
-                safe[i]++
-            }
-
-            count[i]++
-
-            readings[i, count[i]] = value
-            times[i, count[i]] = timestamp
-        }
+    for(c in name) {
+        if ($c~/^-?[0-9]+(\.[0-9]+)?$/)
+            value[n,c]=$c+0
     }
 }
 
 END {
-    print "===== SysPet Brain ====="
-    print "Prediction horizon: 30 minutes"
-    print "Trend window: 15 minutes"
-    print "Maximum reading gap: 60 seconds"
-    print ""
-
-    if (latest == 0) {
-        print "Prediction: Unavailable"
-        print "Reason: No valid readings."
+    if(invalid) {
+        print "Brain: Invalid CSV header."
         exit 1
     }
 
-    if (now - latest > 300) {
-        print "Note: Latest reading is old."
-        print "This prediction uses historical data."
-        print ""
+    if(n<6) {
+        print "Brain: Insufficient history."
+        exit 1
     }
 
-    print "===== Normal Baseline ====="
+    latest=time[n]
+    start=n
 
-    for (i = 2; i <= 5; i++) {
-        if (safe[i] > 0) {
-            baseline[i] = total[i] / safe[i]
+    while(start>1 &&
+          latest-time[start-1]<=window &&
+          time[start]-time[start-1]<=max_gap)
+        start--
 
-            printf "Normal - %s: %.2f\n",
-                   name[i], baseline[i]
-        }
-        else {
-            printf "Normal - %s: Unavailable\n", name[i]
-        }
+    printf "===== Lumi Brain =====\n"
+    printf "Prediction horizon: 30 minutes\n"
+    printf "Recorded samples: %d\n",n
+    printf "Continuous window: %d seconds\n",latest-time[start]
+
+    if(latest-time[start]<300) {
+        print "Prediction: Insufficient continuous history"
+        exit 0
     }
 
-    print ""
-    print "===== Recent Trend ====="
+    worried=0
+    evaluated=0
 
-    risks = 0
-    available = 0
+    for(c in name) {
+        count=0
+        sum=0
+        oldsum=0
+        oldcount=0
+        newsum=0
+        newcount=0
+        oldtime=0
+        newtime=0
 
-    for (i = 2; i <= 5; i++) {
-        n = 0
-        sx = 0
-        sy = 0
-        sxx = 0
-        sxy = 0
-        first = latest
-        last = 0
-
-        # Use only the latest continuous readings
-
-        for (j = 1; j <= count[i]; j++) {
-            t = times[i, j]
-
-            if (t < latest - window)
+        for(i=start;i<=n;i++) {
+            if(!((i,c) in value))
                 continue
 
-            if (last > 0 && t - last > max_gap) {
-                n = 0
-                sx = 0
-                sy = 0
-                sxx = 0
-                sxy = 0
-                first = t
-                last = 0
+            v=value[i,c]
+            sum+=v
+            count++
+
+            if(time[i]<latest-recent) {
+                oldsum+=v
+                oldtime+=time[i]
+                oldcount++
+            } else {
+                newsum+=v
+                newtime+=time[i]
+                newcount++
             }
-
-            x = t - latest
-            y = readings[i, j]
-
-            n++
-            sx += x
-            sy += y
-            sxx += x * x
-            sxy += x * y
-
-            if (t < first)
-                first = t
-
-            if (t > last)
-                last = t
         }
 
-        denominator = n * sxx - sx * sx
+        printf "\nMetric: %s\n",name[c]
 
-        if (n < 5 || denominator <= 0 ||
-            last - first < 300 || latest - last > 60) {
-
-            printf "%s: Insufficient recent data\n", name[i]
+        if(oldcount<3 || newcount<3 || !((n,c) in value)) {
+            print "Status: Insufficient valid readings"
             continue
         }
 
-        # Calculate the trend and future value
+        normal=oldsum/oldcount
+        average=newsum/newcount
+        dt=newtime/newcount-oldtime/oldcount
 
-        slope = (n * sxy - sx * sy) / denominator
-        intercept = (sy - slope * sx) / n
+        if(dt<=0)
+            continue
 
-        predicted = intercept + slope * horizon
+        trend=(average-normal)/dt
+        predicted=average+trend*horizon
 
-        if (predicted < 0)
-            predicted = 0
-
-        if (i <= 4 && predicted > 100)
-            predicted = 100
-
-        available++
-
-        printf "%s: %.2f -> %.2f\n",
-               name[i], intercept, predicted
-
-        # Compare the prediction with normal behavior
-
-        if (safe[i] > 0) {
-            difference = predicted - baseline[i]
-
-            if (difference > 0) {
-                printf "  Predicted value is %.2f above normal.\n",
-                       difference
-            }
-            else if (difference < 0) {
-                printf "  Predicted value is %.2f below normal.\n",
-                       -difference
-            }
-            else {
-                print "  Predicted value matches normal."
-            }
-        }
-        else {
-            print "  Normal baseline is unavailable."
+        if(c==2 || c==3 || c==4) {
+            if(predicted<0) predicted=0
+            if(predicted>100) predicted=100
         }
 
-        # Check predicted threshold violations
+        if(c==5 && predicted<0)
+            predicted=0
 
-        if ((i == 4 && predicted <= limit[i]) ||
-            (i != 4 && predicted >= limit[i])) {
+        evaluated++
 
-            risks++
+        printf "Historical baseline: %.2f\n",normal
+        printf "Recent average: %.2f\n",average
+        printf "Current value: %.2f\n",value[n,c]
+        printf "Trend per minute: %.4f\n",trend*60
+        printf "Predicted value: %.2f\n",predicted
+        printf "Threshold: %.2f\n",limit[c]
 
-            printf "Risk: %s predicted %.2f (limit %.2f)\n",
-                   name[i], predicted, limit[i]
+        if(c==4)
+            risk=(value[n,c]>limit[c] &&
+                  trend<0 && predicted<=limit[c])
+        else
+            risk=(value[n,c]<limit[c] &&
+                  trend>0 && predicted>=limit[c])
 
-            if (safe[i] > 0) {
-                printf "Reason: Normal %.2f, predicted %.2f.\n",
-                       baseline[i], predicted
-            }
+        if(risk) {
+            worried=1
+            printf "Reason: %s may cross its threshold within 30 minutes.\n",name[c]
+        } else {
+            print "Reason: No predicted threshold crossing."
         }
     }
 
-    print ""
-    print "===== Final Prediction ====="
+    print "\n===== Final Prediction ====="
 
-    if (risks > 0) {
-        print "Predicted Mood: Worried"
-        print "Reason: Recent trends predict a threshold violation."
-    }
-    else if (available < 4) {
-        print "Predicted Mood: Unknown"
-        print "Reason: Insufficient recent data for a complete prediction."
-    }
-    else {
-        print "Predicted Mood: Happy"
-        print "Reason: No threshold violations are predicted."
-    }
+    if(worried)
+        print "Mood: Worried"
+    else if(evaluated>0)
+        print "Prediction: No upcoming threshold crossing detected"
+    else
+        print "Prediction: Insufficient valid data"
 }
 ' "$HISTORY"

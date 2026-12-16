@@ -7,3 +7,5 @@ collector/alerts.log
 *~
 collector/monitor.lock
 collector/history-backup-*.csv
+
+brain/prediction.txt
