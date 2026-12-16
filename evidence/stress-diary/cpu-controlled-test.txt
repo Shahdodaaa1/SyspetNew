@@ -1,0 +1,22 @@
+===== Controlled CPU Stress Test =====
+shahdodaa
+shahdodaa-VirtualBox
+Wed Dec 16 02:24:56 PM EET 2026
+===== Baseline =====
+===== CPU Stress Started =====
+Wed Dec 16 02:25:06 PM EET 2026
+===== CPU Stress Finished =====
+Wed Dec 16 02:29:47 PM EET 2026
+===== Recovery =====
+===== Real CPU Readings =====
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797423898,1.26,9.93,72.30,1.38,31840420,1239060,1,NA
+1797423904,1.75,9.94,72.30,1.27,31840420,1239290,1,NA
+1797423949,18.39,9.95,72.30,0.60,31840944,1240406,1,NA
+1797423955,33.55,9.95,72.30,0.63,31840944,1240406,1,NA
+1797423960,5.89,9.94,72.30,0.66,31840944,1240406,1,NA
+1797424188,9.17,10.06,72.30,7.43,31843045,1243281,1,NA
+1797424194,0.89,9.99,72.30,6.84,31843131,1249853,1,NA
+1797424199,1.37,9.95,72.30,6.29,31843131,1251921,1,NA
+===== Maximum Recording Gap =====
+228 seconds
