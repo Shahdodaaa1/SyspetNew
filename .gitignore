@@ -6,3 +6,4 @@ collector/alerts.log
 *.tmp
 *~
 collector/monitor.lock
+collector/history-backup-*.csv
