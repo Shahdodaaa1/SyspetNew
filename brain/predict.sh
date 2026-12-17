@@ -27,7 +27,7 @@ BEGIN {
     limit[3]=80
     limit[4]=20
     limit[5]=8
-    limit[9]=85
+    limit[9]=70
 }
 
 NR==1 {
