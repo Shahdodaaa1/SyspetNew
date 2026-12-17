@@ -15,8 +15,8 @@ CPU_LIMIT=70
 MEMORY_LIMIT=80
 DISK_LIMIT=20
 LOAD_LIMIT=8
-ZOMBIE_LIMIT=1
-TEMP_LIMIT=85
+ZOMBIE_LIMIT=3
+TEMP_LIMIT=70
 
 # Prevent duplicate monitors
 exec 9>"$DIR/monitor.lock" || exit 1
@@ -113,9 +113,15 @@ check_thresholds() {
         "$(compare "$zombies" "$ZOMBIE_LIMIT" high)" \
         "Warning: $zombies zombie processes detected"
 
-    update_alert temperature \
-        "$(compare "$temperature" "$TEMP_LIMIT" high)" \
-        "Feverish: CPU temperature is $temperature C"
+    if [[ "$temperature" == "NA" ]]; then
+        update_alert feverish \
+            "$(compare "$zombies" "$ZOMBIE_LIMIT" high)" \
+            "Feverish: $zombies zombie processes detected (CPU temperature unavailable)"
+    else
+        update_alert feverish \
+            "$(compare "$temperature" "$TEMP_LIMIT" high)" \
+            "Feverish: CPU temperature is $temperature C"
+    fi
 }
 
 # Start continuous monitoring
