@@ -1,0 +1,34 @@
+===== Real Memory Stress Test =====
+shahdodaa
+shahdodaa-VirtualBox
+Wed Dec 16 01:36:19 PM EET 2026
+===== Baseline =====
+               total        used        free      shared  buff/cache   available
+Mem:           14362        1215       11385          30        2065       13146
+Swap:           4095           0        4095
+===== Memory Stress =====
+stress-ng: info:  [14029] setting to a 30 secs run per stressor
+stress-ng: info:  [14029] dispatching hogs: 1 vm
+stress-ng: info:  [14030] vm: using 2GB per stressor instance (total 2GB of 11.12GB available memory)
+stress-ng: metrc: [14029] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [14029]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [14029] vm              4361646     66.65     12.82     53.70     65440.96       65572.46
+stress-ng: info:  [14029] skipped: 0
+stress-ng: info:  [14029] passed: 1: vm (1)
+stress-ng: info:  [14029] failed: 0
+stress-ng: info:  [14029] metrics untrustworthy: 0
+stress-ng: info:  [14029] successful run completed in 1 min 6.68 secs
+===== Recovery =====
+               total        used        free      shared  buff/cache   available
+Mem:           14362        1434       11166          30        2065       12927
+Swap:           4095           0        4095
+Wed Dec 16 01:37:51 PM EET 2026
+===== Memory Readings =====
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797420984,9.45,8.47,72.30,0.97,31780272,1084094,1,NA
+1797420988,3.07,8.47,72.30,0.89,31780272,1084094,1,NA
+1797421013,4.88,23.64,72.30,1.27,31780272,1084094,1,NA
+1797421056,19.57,23.66,72.30,8.30,31780272,1084094,1,NA
+1797421061,4.16,10.66,72.30,7.72,31781192,1085014,1,NA
+1797421066,2.72,10.38,72.30,7.10,31781684,1085449,1,NA
+1797421070,2.27,10.06,72.30,6.53,31782167,1085799,1,NA
