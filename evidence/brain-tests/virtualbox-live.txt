@@ -1,0 +1,46 @@
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 198
+Continuous window: 899 seconds
+
+Metric: Memory usage
+Historical baseline: 9.61
+Recent average: 9.70
+Current value: 9.74
+Trend per minute: 0.0116
+Predicted value: 10.05
+Threshold: 80.00
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 1.13
+Recent average: 0.90
+Current value: 1.59
+Trend per minute: -0.0297
+Predicted value: 0.01
+Threshold: 8.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 6.26
+Recent average: 7.10
+Current value: 2.50
+Trend per minute: 0.1096
+Predicted value: 10.39
+Threshold: 70.00
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.19
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: 0.0137
+Predicted value: 72.71
+Threshold: 20.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected

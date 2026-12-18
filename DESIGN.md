@@ -124,3 +124,32 @@ The report will show:
 - The reason behind the prediction.
 
 We want users to understand what happened, what is happening now, and what might happen next.
+## F. Brain Design
+
+I chose linear regression because it uses the direction of recent readings to estimate future system conditions.
+
+The Brain calculates normal averages from historical readings within the safe limits.
+
+It uses the last 15 minutes of history to predict the system condition 30 minutes ahead.
+
+I require at least five valid readings covering five continuous minutes. The maximum allowed gap between valid readings is 60 seconds.
+
+The Brain uses the same CPU, memory, disk and load thresholds as the collector.
+
+If a predicted value reaches its warning limit, the Brain returns Worried and explains the reason.
+
+If all four metrics have sufficient data and no risk is predicted, it returns Happy.
+
+If there is insufficient data and no predicted risk, it returns Unknown.
+
+Missing values are ignored instead of being treated as zero.
+
+The prediction is an estimate and may not detect sudden changes in system activity.
+
+## G. Monitoring Interval
+
+The collector waits five seconds after each collection cycle.
+
+The actual time between readings is longer because PowerShell needs time to collect Windows system data.
+
+The Brain uses the recorded timestamps instead of assuming that every reading is exactly five seconds apart.

@@ -1,0 +1,208 @@
+===== Real Worried Prediction Test =====
+shahdodaa
+shahdodaa-VirtualBox
+Wed Dec 16 02:44:11 PM EET 2026
+===== Disk Allocation 1 =====
+Wed Dec 16 02:44:12 PM EET 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        49G   13G   35G  26% /
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 749
+Continuous window: 897 seconds
+
+Metric: Memory usage
+Historical baseline: 10.14
+Recent average: 10.24
+Current value: 10.23
+Trend per minute: 0.0125
+Predicted value: 10.61
+Threshold: 80.00
+Recent direction: -0.0067
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.89
+Recent average: 0.67
+Current value: 0.51
+Trend per minute: -0.0288
+Predicted value: 0.00
+Threshold: 8.00
+Recent direction: 0.1593
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.59
+Recent average: 3.16
+Current value: 0.38
+Trend per minute: 0.0764
+Predicted value: 5.45
+Threshold: 70.00
+Recent direction: -1.0008
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 71.92
+Current value: 70.26
+Trend per minute: -0.0511
+Predicted value: 70.39
+Threshold: 20.00
+Recent direction: -2.0400
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+===== Disk Allocation 2 =====
+Wed Dec 16 02:45:12 PM EET 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        49G   14G   34G  29% /
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 760
+Continuous window: 900 seconds
+
+Metric: Memory usage
+Historical baseline: 10.17
+Recent average: 10.23
+Current value: 10.24
+Trend per minute: 0.0074
+Predicted value: 10.45
+Threshold: 80.00
+Recent direction: 0.0021
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.58
+Recent average: 0.68
+Current value: 0.33
+Trend per minute: 0.0135
+Predicted value: 1.09
+Threshold: 8.00
+Recent direction: -0.3853
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.40
+Recent average: 2.67
+Current value: 1.26
+Trend per minute: 0.0360
+Predicted value: 3.74
+Threshold: 70.00
+Recent direction: -2.0615
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 71.14
+Current value: 68.21
+Trend per minute: -0.1560
+Predicted value: 66.46
+Threshold: 20.00
+Recent direction: -3.4757
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+===== Disk Allocation 3 =====
+Wed Dec 16 02:46:12 PM EET 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        49G   15G   33G  31% /
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 772
+Continuous window: 899 seconds
+
+Metric: Memory usage
+Historical baseline: 10.21
+Recent average: 10.22
+Current value: 10.21
+Trend per minute: 0.0022
+Predicted value: 10.29
+Threshold: 80.00
+Recent direction: 0.0215
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.48
+Recent average: 0.69
+Current value: 0.64
+Trend per minute: 0.0284
+Predicted value: 1.54
+Threshold: 8.00
+Recent direction: -0.2374
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.55
+Recent average: 2.37
+Current value: 1.37
+Trend per minute: -0.0240
+Predicted value: 1.65
+Threshold: 70.00
+Recent direction: -1.5754
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 69.87
+Current value: 66.17
+Trend per minute: -0.3254
+Predicted value: 60.11
+Threshold: 20.00
+Recent direction: -4.6641
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+===== Recovery =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        49G   12G   36G  24% /
+===== Matching Real History =====
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797425056,2.85,10.22,70.26,0.89,31899554,1337617,1,NA
+1797425060,2.01,10.23,70.26,0.89,31899554,1337617,1,NA
+1797425066,7.07,10.23,70.26,0.99,31899554,1337617,1,NA
+1797425070,4.13,10.23,70.26,0.99,31899554,1337617,1,NA
+1797425075,1.99,10.23,70.26,0.91,31899688,1337747,1,NA
+1797425080,0.76,10.24,70.26,0.92,31899688,1337877,1,NA
+1797425087,1.23,10.25,70.26,0.78,31899688,1337877,1,NA
+1797425093,2.44,10.23,70.26,0.72,31899688,1338311,1,NA
+1797425100,1.49,10.23,70.26,0.66,31900212,1338831,1,NA
+1797425106,1.42,10.23,70.26,0.56,31900212,1338831,1,NA
+1797425111,0.38,10.23,70.26,0.51,31900212,1338831,1,NA
+1797425117,0.55,10.23,68.21,0.47,31900212,1338831,1,NA
+1797425124,0.85,10.23,68.21,0.43,31900442,1339061,1,NA
+1797425128,1.33,10.22,68.21,0.40,31900442,1339061,1,NA
+1797425133,0.74,10.22,68.21,0.37,31900442,1339061,1,NA
+1797425138,0.83,10.22,68.21,0.34,31900442,1339061,1,NA
+1797425143,1.06,10.22,68.21,0.31,31900442,1339061,1,NA
+1797425149,1.70,10.23,68.21,0.36,31900442,1339061,1,NA
+1797425155,1.22,10.24,68.21,0.34,31900442,1339061,1,NA
+1797425161,1.70,10.24,68.21,0.31,31901906,1340525,1,NA
+1797425165,0.74,10.25,68.21,0.36,31901970,1340585,1,NA
+1797425170,1.26,10.24,68.21,0.33,31901970,1340585,1,NA
+1797425175,2.75,10.24,66.17,0.39,31901970,1340585,1,NA
+1797425181,1.45,10.23,66.17,0.36,31901970,1340585,1,NA
+1797425185,1.26,10.25,66.17,0.49,31902200,1340815,1,NA
+1797425190,1.00,10.26,66.17,0.45,31902200,1340815,1,NA
+1797425195,0.22,10.26,66.17,0.49,31902200,1340815,1,NA
+1797425202,0.50,10.25,66.17,0.57,31902200,1340815,1,NA
+1797425206,0.94,10.25,66.17,0.53,31902200,1340815,1,NA
+1797425211,0.98,10.24,66.17,0.48,31902200,1340815,1,NA
+1797425217,0.88,10.24,66.17,0.53,31902200,1340815,1,NA
+1797425222,0.84,10.23,66.17,0.56,31902200,1340815,1,NA
+1797425226,1.23,10.23,66.17,0.52,31902660,1341275,1,NA
+1797425232,1.37,10.21,66.17,0.64,31902724,1341335,1,NA
+1797425236,1.76,10.21,72.30,0.59,31902724,1341335,1,NA
+1797425242,1.52,10.22,72.30,0.54,31902724,1341335,1,NA
+1797425246,1.24,10.23,72.30,0.50,31902724,1341335,1,NA
