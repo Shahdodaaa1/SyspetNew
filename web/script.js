@@ -9,100 +9,97 @@
   const moods = {
     happy: {
       face: "(^_^)",
-      message: "Everything is below the warning levels. All good!",
+      message: "Look at us! Running smoothly and looking fabulous.",
       health: "System healthy",
       image: "lumi-happy.png"
     },
-
     tired: {
       face: "(-_-)z",
-      message: "I'm getting tired. The CPU or system load is too high!",
+      message: "Can we PLEASE give the CPU a coffee break?",
       health: "High CPU usage or load average",
       image: "lumi-tired.png"
     },
-
     hungry: {
       face: "(o_o)~",
-      message: "I'm running out of space! My disk needs attention.",
+      message: "Storage is getting tight. Clean up, human!",
       health: "Low free disk space",
       image: "lumi-hungry.png"
     },
-
     feverish: {
       face: "(>_<)",
-      message: "It's getting too hot in here! My CPU temperature is high.",
+      message: "Something is heating up… and it's NOT my personality.",
       health: "High CPU temperature",
       image: "lumi-feverish.png"
     },
-
     scared: {
       face: "(O_O)!",
-      message: "Something unusual happened! The Guard Dog detected a security event.",
+      message: "WAIT… WHO'S THERE?!\nThat doesn't look right. Guard Dog, investigate!",
       health: "Security event detected",
       image: "lumi-scared.png"
     },
-
     worried: {
       face: "(._.)?",
-      message: "I'm worried. The Brain predicts trouble in the next 30 minutes.",
+      message: "I have a bad feeling about the next 30 minutes…",
       health: "Future system risk predicted",
       image: "lumi-worried.png"
     },
-
     sleeping: {
       face: "(u_u)",
-      message: "It's been quiet for a while. Time for a little rest!",
+      message: "Wake me up when something interesting happens.",
       health: "Low system activity",
       image: "lumi-sleeping.png"
     }
   };
 
-
   // =====================================
-  // 1.1 TIME OF DAY REACTION
+  // 2. TIME GREETING
   // =====================================
 
-  function getTimeOfDay() {
+  function updateTimeGreeting() {
+    const element = document.getElementById("lumi-time-greeting");
+    if (!element) return;
+
     const hour = new Date().getHours();
 
     if (hour >= 5 && hour < 12) {
-      return "Good morning! Ready for a fresh start?";
-    } else if (hour >= 12 && hour < 17) {
-      return "Good afternoon! How is your day going?";
-    } else {
-      return "It's getting late. Time to relax!";
+      element.textContent =
+        "Rise and shine! I've already checked the system.";
     }
-  }
-
-  function updateTimeGreeting() {
-    const greetingElement =
-      document.getElementById("lumi-time-greeting");
-
-    if (greetingElement) {
-      greetingElement.textContent = getTimeOfDay();
+    else if (hour >= 12 && hour < 17) {
+      element.textContent =
+        "Afternoon check-in! How's my favorite system doing?";
+    }
+    else if (hour >= 17 && hour < 21) {
+      element.textContent =
+        "The sun is setting, but my sensors never sleep!";
+    }
+    else {
+      element.textContent =
+        "Working late? Don't worry, I'm on night watch.";
     }
   }
 
   updateTimeGreeting();
   setInterval(updateTimeGreeting, 60000);
 
-
   // =====================================
-  // 2. GET HTML ELEMENTS
+  // 3. HTML ELEMENTS
   // =====================================
 
   const hero = document.querySelector(".hero-panel");
   const selector = document.getElementById("mood-selector");
 
-  const lumiImage = document.querySelector(".lumi-image");
+  const lumiImage = document.getElementById("lumi-image");
   const moodName = document.getElementById("lumi-mood");
   const moodMessage = document.getElementById("lumi-message");
   const healthStatus = document.getElementById("lumi-health");
   const lumiAscii = document.getElementById("lumi-ascii");
 
+  let automaticMood = "happy";
+  let manualMood = "auto";
 
   // =====================================
-  // 3. MOOD CHANGE SOUND
+  // 4. MOOD SOUND
   // =====================================
 
   let lumiAudioContext = null;
@@ -118,11 +115,13 @@
       lumiAudioContext = new AudioContextClass();
     }
 
-    lumiAudioContext.resume().then(() => {
-      audioUnlocked = true;
-    }).catch(() => {
-      audioUnlocked = false;
-    });
+    lumiAudioContext.resume()
+      .then(() => {
+        audioUnlocked = true;
+      })
+      .catch(() => {
+        audioUnlocked = false;
+      });
   }
 
   document.addEventListener("pointerdown", unlockLumiAudio);
@@ -130,10 +129,9 @@
 
   function playMoodSound() {
     if (!audioUnlocked || !lumiAudioContext) return;
+    if (lumiAudioContext.state !== "running") return;
 
     const context = lumiAudioContext;
-    if (context.state !== "running") return;
-
     const oscillator = context.createOscillator();
     const gain = context.createGain();
 
@@ -142,7 +140,7 @@
     oscillator.frequency.setValueAtTime(880, context.currentTime + 0.12);
 
     gain.gain.setValueAtTime(0.0001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.80, context.currentTime + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.35, context.currentTime + 0.03);
     gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.35);
 
     oscillator.connect(gain);
@@ -152,15 +150,12 @@
     oscillator.stop(context.currentTime + 0.36);
   }
 
-
   // =====================================
-  // 3.1 CHANGE LUMI'S MOOD
+  // 5. CHANGE MOOD
   // =====================================
 
   function changeMood(mood) {
-    if (!moods[mood] || !hero) {
-      return;
-    }
+    if (!moods[mood] || !hero) return;
 
     const previousMood = hero.dataset.mood;
 
@@ -177,17 +172,9 @@
         mood.charAt(0).toUpperCase() + mood.slice(1);
     }
 
-    if (lumiAscii) {
-      lumiAscii.textContent = selectedMood.face;
-    }
-
-    if (moodMessage) {
-      moodMessage.textContent = selectedMood.message;
-    }
-
-    if (healthStatus) {
-      healthStatus.textContent = selectedMood.health;
-    }
+    if (lumiAscii) lumiAscii.textContent = selectedMood.face;
+    if (moodMessage) moodMessage.textContent = selectedMood.message;
+    if (healthStatus) healthStatus.textContent = selectedMood.health;
 
     if (lumiImage) {
       lumiImage.src = "assets/" + selectedMood.image;
@@ -195,41 +182,34 @@
     }
   }
 
-
-  // =====================================
-  // 4. MOOD SELECTOR EVENT
-  // =====================================
+  function applyMood() {
+    changeMood(manualMood === "auto" ? automaticMood : manualMood);
+  }
 
   if (selector) {
     selector.addEventListener("change", (event) => {
-      changeMood(event.target.value);
+      manualMood = event.target.value;
+      applyMood();
     });
-
-    changeMood(selector.value || "happy");
-  } else {
-    changeMood("happy");
   }
 
+  // =====================================
+  // 6. CHARTS
+  // =====================================
 
-  // =====================================
-  // 5. DRAW PERFORMANCE CHART
-  // =====================================
+  const cpuData = [];
+  const memoryData = [];
 
   function drawChart(canvasId, values, lineColor, fillColor) {
     const canvas = document.getElementById(canvasId);
-
-    if (!canvas) {
-      return;
-    }
+    if (!canvas) return;
 
     const context = canvas.getContext("2d");
     const width = canvas.clientWidth;
     const height = 175;
     const ratio = window.devicePixelRatio || 1;
 
-    if (width === 0 || values.length < 2) {
-      return;
-    }
+    if (width === 0 || values.length < 2) return;
 
     canvas.width = width * ratio;
     canvas.height = height * ratio;
@@ -256,7 +236,6 @@
       context.beginPath();
       context.strokeStyle = "#f0edf5";
       context.lineWidth = 1;
-
       context.moveTo(left, y);
       context.lineTo(right, y);
       context.stroke();
@@ -280,7 +259,6 @@
     context.closePath();
 
     const gradient = context.createLinearGradient(0, top, 0, bottom);
-
     gradient.addColorStop(0, fillColor);
     gradient.addColorStop(1, "rgba(255,255,255,0)");
 
@@ -290,11 +268,8 @@
     context.beginPath();
 
     points.forEach((point, index) => {
-      if (index === 0) {
-        context.moveTo(point.x, point.y);
-      } else {
-        context.lineTo(point.x, point.y);
-      }
+      if (index === 0) context.moveTo(point.x, point.y);
+      else context.lineTo(point.x, point.y);
     });
 
     context.strokeStyle = lineColor;
@@ -319,482 +294,488 @@
     });
   }
 
-
-  // =====================================
-  // 6. LIVE CHART DATA
-  // =====================================
-
-  const cpuData = [];
-  const memoryData = [];
-
-
-  // =====================================
-  // 6.1 SLEEPING CONDITION
-  // =====================================
-
-  let lowActivitySince = null;
-
-  const LOW_CPU_THRESHOLD = 20;
-  const LOW_LOAD_THRESHOLD = 1;
-  const SLEEPING_DURATION = 3 * 60 * 1000;
-
-
-  // =====================================
-  // 7. RENDER PERFORMANCE CHARTS
-  // =====================================
-
   function renderCharts() {
-    drawChart(
-      "cpu-chart",
-      cpuData,
-      "#9477d9",
-      "rgba(148,119,217,.22)"
-    );
-
-    drawChart(
-      "memory-chart",
-      memoryData,
-      "#d88fb4",
-      "rgba(216,143,180,.22)"
-    );
+    drawChart("cpu-chart", cpuData, "#9477d9", "rgba(148,119,217,.22)");
+    drawChart("memory-chart", memoryData, "#d88fb4", "rgba(216,143,180,.22)");
   }
 
   window.addEventListener("resize", renderCharts);
 
-
   // =====================================
-  // 8. LIVE NETWORK SPEED
+  // 7. HELPERS
   // =====================================
 
-  async function updateNetworkSpeed() {
-    const downloadElement =
-      document.querySelector(".metric-network");
-
-    const uploadElement =
-      document.querySelector(".network-sub");
-
-    if (!downloadElement || !uploadElement) {
-      return;
+  function numeric(value) {
+    if (value === null || value === undefined || value === "" || value === "NA") {
+      return null;
     }
 
-    try {
-      const response = await fetch("status.json?t=" + Date.now());
-
-      if (!response.ok) {
-        throw new Error("Could not read network data");
-      }
-
-      const data = await response.json();
-
-      const downloadSpeed = Number(data.download_speed);
-      const uploadSpeed = Number(data.upload_speed);
-
-      if (
-        !Number.isFinite(downloadSpeed) ||
-        !Number.isFinite(uploadSpeed)
-      ) {
-        throw new Error("Network speed fields are missing or invalid");
-      }
-
-      downloadElement.innerHTML =
-        `↓ ${downloadSpeed.toFixed(3)} <span>MB/s</span>`;
-
-      uploadElement.textContent =
-        `↑ ${uploadSpeed.toFixed(3)} MB/s sent`;
-
-    } catch (error) {
-      console.error("Network speed error:", error);
-    }
+    const result = Number(value);
+    return Number.isFinite(result) ? result : null;
   }
 
-  updateNetworkSpeed();
-  setInterval(updateNetworkSpeed, 5000);
+  function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
 
+  function setBar(id, value) {
+    const element = document.getElementById(id);
+    if (!element || value === null) return;
+
+    const safeValue = Math.max(0, Math.min(100, value));
+    element.style.width = safeValue + "%";
+  }
 
   // =====================================
-  // 9. UPDATE BRAIN PREDICTION CARD
+  // 8. UPDATE METRIC CARDS
+  // =====================================
+
+  function updateMetricCards(data) {
+    const cpu = numeric(data.cpu);
+    const memory = numeric(data.memory);
+    const disk = numeric(data.disk_free);
+    const load = numeric(data.load);
+    const zombies = numeric(data.zombies);
+    const temperature = numeric(data.temperature);
+
+    const download = numeric(data.download_speed);
+    const upload = numeric(data.upload_speed);
+
+    setText("cpu-value", cpu === null ? "N/A" : cpu.toFixed(1) + "%");
+    setText("memory-value", memory === null ? "N/A" : memory.toFixed(1) + "%");
+    setText("disk-value", disk === null ? "N/A" : disk.toFixed(1) + "%");
+    setText("load-value", load === null ? "N/A" : load.toFixed(2));
+
+    setBar("cpu-bar", cpu);
+    setBar("memory-bar", memory);
+    setBar("disk-bar", disk);
+
+    setText(
+      "download-value",
+      download === null ? "↓ N/A MB/s" : "↓ " + download.toFixed(3) + " MB/s"
+    );
+
+    setText(
+      "upload-value",
+      upload === null ? "↑ N/A MB/s sent" : "↑ " + upload.toFixed(3) + " MB/s sent"
+    );
+
+    setText("zombie-value", zombies === null ? "N/A" : String(zombies));
+
+    setText(
+      "zombie-description",
+      zombies === null
+        ? "Unavailable"
+        : zombies >= 3
+          ? "Zombie threshold reached"
+          : zombies > 0
+            ? "Zombie processes detected"
+            : "No zombie processes"
+    );
+
+    setText(
+      "temperature-value",
+      temperature === null ? "N/A" : temperature.toFixed(1) + " °C"
+    );
+
+    setText(
+      "temperature-description",
+      temperature === null
+        ? "Sensor unavailable"
+        : temperature >= 70
+          ? "High CPU temperature"
+          : "Temperature normal"
+    );
+
+    setText("cpu-chart-value", cpu === null ? "--%" : cpu.toFixed(1) + "%");
+    setText("memory-chart-value", memory === null ? "--%" : memory.toFixed(1) + "%");
+
+    if (cpu !== null) {
+      cpuData.push(cpu);
+      if (cpuData.length > 10) cpuData.shift();
+    }
+
+    if (memory !== null) {
+      memoryData.push(memory);
+      if (memoryData.length > 10) memoryData.shift();
+    }
+
+    renderCharts();
+
+    setText(
+      "data-status",
+      data.timestamp
+        ? "Last update: " + new Date(Number(data.timestamp) * 1000).toLocaleTimeString()
+        : "Live readings"
+    );
+
+    return { cpu, memory, disk, load, zombies, temperature };
+  }
+
+  // =====================================
+  // 9. BRAIN PREDICTION
   // =====================================
 
   function updatePredictionCard(prediction) {
-    const moodElement =
-      document.getElementById("prediction-mood");
+    if (!prediction) return;
 
-    const statusElement =
-      document.getElementById("prediction-status");
+    setText("prediction-mood", prediction.mood || "Unknown");
 
-    const reasonElement =
-      document.getElementById("prediction-reason");
+    setText(
+      "prediction-status",
+      prediction.mood && prediction.mood !== "Unknown"
+        ? "LIVE"
+        : "UNAVAILABLE"
+    );
 
-    const horizonElement =
-      document.getElementById("prediction-horizon");
+    setText(
+      "prediction-reason",
+      prediction.reason || "Prediction reason unavailable."
+    );
 
-    if (!prediction) {
-      return;
-    }
-
-    if (moodElement) {
-      moodElement.textContent = prediction.mood || "Unknown";
-    }
-
-    if (statusElement) {
-      statusElement.textContent =
-        prediction.mood === "Unknown" ? "UNAVAILABLE" : "LIVE";
-    }
-
-    if (reasonElement) {
-      reasonElement.textContent =
-        prediction.reason || "Prediction reason unavailable.";
-    }
-
-    if (horizonElement) {
-      horizonElement.textContent =
-        `${prediction.horizon_minutes || 30} minutes`;
-    }
+    setText(
+      "prediction-horizon",
+      (prediction.horizon_minutes || 30) + " minutes"
+    );
 
     const metrics = prediction.metrics || {};
 
     function displayValue(elementId, metric, suffix = "") {
+      const value = numeric(metric?.predicted);
+
+      setText(
+        elementId,
+        value === null ? "Unavailable" : value.toFixed(2) + suffix
+      );
+
       const element = document.getElementById(elementId);
-
-      if (!element) {
-        return;
+      if (element) {
+        element.title = metric?.risk
+          ? "Predicted threshold risk"
+          : "No predicted threshold risk";
       }
-
-      const value = metric?.predicted;
-
-      if (value === null || value === undefined ||
-          !Number.isFinite(Number(value))) {
-        element.textContent = "Unavailable";
-        return;
-      }
-
-      const formattedValue =
-        Number(value).toFixed(2) + suffix;
-
-      element.textContent = formattedValue;
     }
 
     displayValue("predicted-cpu", metrics.cpu, "%");
     displayValue("predicted-memory", metrics.memory, "%");
     displayValue("predicted-disk", metrics.disk_free, "%");
     displayValue("predicted-load", metrics.load);
-
-    const metricElements = [
-      ["predicted-cpu", metrics.cpu],
-      ["predicted-memory", metrics.memory],
-      ["predicted-disk", metrics.disk_free],
-      ["predicted-load", metrics.load]
-    ];
-
-    metricElements.forEach(([elementId, metric]) => {
-      const element = document.getElementById(elementId);
-
-      if (!element) {
-        return;
-      }
-
-      element.title = metric?.risk
-        ? "Predicted threshold risk"
-        : "No predicted threshold risk";
-    });
   }
 
-
   // =====================================
-  // 9.1 LIVE SYSTEM HEALTH REPORT
+  // 10. SYSTEM HEALTH REPORT
   // =====================================
 
-  function updateHealthReport(data) {
-    if (!data) {
-      return;
-    }
+  function updateHealthReport(data, values) {
+    const { cpu, memory, disk, load, zombies, temperature } = values;
 
-    const cpu = Number(data.cpu);
-    const memory = Number(data.memory);
-    const diskFree = Number(data.disk_free);
-    const load = Number(data.load);
-    const zombies = Number(data.zombies);
+    setText("report-cpu", cpu === null ? "Unavailable" : cpu.toFixed(1) + "%");
+    setText("report-memory", memory === null ? "Unavailable" : memory.toFixed(1) + "%");
+    setText("report-zombies", zombies === null ? "Unavailable" : String(zombies));
 
-    const cpuElement = document.getElementById("report-cpu");
-    const memoryElement = document.getElementById("report-memory");
-    const zombiesElement = document.getElementById("report-zombies");
-    const overallElement = document.getElementById("report-overall-status");
-    const badgeLabel = document.getElementById("report-status-label");
-    const noteElement = document.getElementById("report-note-text");
-
-    if (cpuElement) {
-      cpuElement.textContent = Number.isFinite(cpu)
-        ? `${cpu.toFixed(1)}%`
-        : "Unavailable";
-    }
-
-    if (memoryElement) {
-      memoryElement.textContent = Number.isFinite(memory)
-        ? `${memory.toFixed(1)}%`
-        : "Unavailable";
-    }
-
-    if (zombiesElement) {
-      zombiesElement.textContent = Number.isFinite(zombies)
-        ? String(zombies)
-        : "Unavailable";
-    }
+    setText(
+      "report-temperature",
+      temperature === null ? "N/A" : temperature.toFixed(1) + " °C"
+    );
 
     const issues = [];
 
-    if (Number.isFinite(cpu) && cpu >= 70) {
-      issues.push("CPU usage is high");
+    if (cpu !== null && cpu >= 70) issues.push("CPU usage is high");
+    if (memory !== null && memory >= 80) issues.push("memory usage is high");
+    if (disk !== null && disk <= 20) issues.push("free disk space is low");
+    if (load !== null && load >= 8) issues.push("system load is high");
+
+    if (temperature !== null && temperature >= 70) {
+      issues.push("CPU temperature is high");
+    } else if (temperature === null && zombies !== null && zombies >= 3) {
+      issues.push("zombie process threshold reached");
     }
 
-    if (Number.isFinite(memory) && memory >= 80) {
-      issues.push("memory usage is high");
-    }
+    const hasUsableData = [cpu, memory, disk, load, zombies].some(
+      value => value !== null
+    );
 
-    if (Number.isFinite(diskFree) && diskFree <= 20) {
-      issues.push("free disk space is low");
-    }
-
-    if (Number.isFinite(load) && load >= 8) {
-      issues.push("system load is high");
-    }
-
-    if (Number.isFinite(zombies) && zombies > 0) {
-      issues.push("zombie processes were detected");
-    }
-
-    const hasUsableData =
-      Number.isFinite(cpu) ||
-      Number.isFinite(memory) ||
-      Number.isFinite(diskFree) ||
-      Number.isFinite(load) ||
-      Number.isFinite(zombies);
-
-    const overallStatus = !hasUsableData
+    const status = !hasUsableData
       ? "Unavailable"
       : issues.length > 0
         ? "Warning"
         : "Healthy";
 
-    if (overallElement) {
-      overallElement.textContent = overallStatus;
-    }
+    setText("report-overall-status", status);
+    setText("report-status-label", status);
 
-    if (badgeLabel) {
-      badgeLabel.textContent = overallStatus;
-    }
+    setText(
+      "report-note-text",
+      !hasUsableData
+        ? "Live system information is currently unavailable."
+        : issues.length > 0
+          ? "Attention needed: " + issues.join(", ") + "."
+          : "All monitored values are currently below their warning thresholds."
+    );
+  }
 
-    if (noteElement) {
-      if (!hasUsableData) {
-        noteElement.textContent =
-          "Live system information is currently unavailable.";
-      } else if (issues.length > 0) {
-        noteElement.textContent =
-          "Attention needed: " + issues.join(", ") + ".";
-      } else {
-        noteElement.textContent =
-          "All monitored values are currently below their warning thresholds.";
+  // =====================================
+  // 11. AUTOMATIC MOOD
+  // =====================================
+
+  let lowActivitySince = null;
+
+  let lastGuardEventKey = null;
+  let guardScaredUntil = 0;
+
+  const GUARD_SCARED_DURATION = 60 * 1000;
+
+  const LOW_CPU_THRESHOLD = 20;
+  const LOW_LOAD_THRESHOLD = 1;
+  const SLEEPING_DURATION = 3 * 60 * 1000;
+
+  function checkGuardDogEvents(guardData) {
+    const alerts = (guardData?.alerts || []).slice().sort(
+      (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
+    );
+
+    if (alerts.length === 0) return;
+
+    const latest = alerts[0];
+
+    const eventKey = `${latest.timestamp}|${latest.message}`;
+    const eventTime = new Date(latest.timestamp).getTime();
+
+    if (lastGuardEventKey === null) {
+      lastGuardEventKey = eventKey;
+
+      if (Number.isFinite(eventTime)) {
+        const age = Date.now() - eventTime;
+
+        if (age >= 0 && age < GUARD_SCARED_DURATION) {
+          guardScaredUntil =
+            Date.now() + (GUARD_SCARED_DURATION - age);
+        }
       }
+
+      return;
+    }
+
+    if (eventKey !== lastGuardEventKey) {
+      lastGuardEventKey = eventKey;
+      guardScaredUntil = Date.now() + GUARD_SCARED_DURATION;
+
+      console.log("Guard Dog detected a new security event:", latest);
     }
   }
 
+  // =====================================
+  // 12. BONDO2 SPEECH BUBBLE
+  // =====================================
+
+  function updateBondo2Message(guardData) {
+    const bubble = document.getElementById("bondo2-message");
+
+    if (!bubble) return;
+
+    const alerts = (guardData?.alerts || []).slice().sort(
+      (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
+    );
+
+    if (alerts.length === 0) {
+      bubble.textContent = "Security level: handsome and healthy.";
+      return;
+    }
+
+    const message = String(alerts[0].message || "").toUpperCase();
+
+    if (
+      message.includes("FAILED LOGIN") ||
+      message.includes("FAILED PASSWORD") ||
+      message.includes("AUTHENTICATION FAILURE")
+    ) {
+      bubble.textContent = "Wrong password? WRONG HUMAN!";
+    }
+    else if (
+      message.includes("NEW PORT") ||
+      message.includes("PORT DETECTED")
+    ) {
+      bubble.textContent = "A new port? Did we invite someone?";
+    }
+    else if (
+      message.includes("FILE CHANGED") ||
+      message.includes("CHANGED FILE")
+    ) {
+      bubble.textContent = "WHO TOUCHED MY FILES?!";
+    }
+    else if (
+      message.includes("HIGH CPU") ||
+      message.includes("CPU PROCESS")
+    ) {
+      bubble.textContent = "CPU is working harder than me. Impossible.";
+    }
+    else {
+      bubble.textContent = "Security level: handsome and healthy.";
+    }
+  }
 
   // =====================================
-  // 10. LIVE SYSTEM DATA
+  // 13. AUTOMATIC MOOD CALCULATION
   // =====================================
+
+  function calculateAutomaticMood(values, prediction) {
+    const { cpu, disk, load, zombies, temperature } = values;
+
+    const isHighTemperature =
+      temperature !== null && temperature >= 70;
+
+    const temperatureUnavailable =
+      temperature === null;
+
+    if (
+      isHighTemperature ||
+      (temperatureUnavailable && zombies !== null && zombies >= 3)
+    ) {
+      return "feverish";
+    }
+
+    if (disk !== null && disk <= 20) {
+      return "hungry";
+    }
+
+    if (Date.now() < guardScaredUntil) {
+      return "scared";
+    }
+
+    if (
+      (cpu !== null && cpu >= 70) ||
+      (load !== null && load >= 8)
+    ) {
+      return "tired";
+    }
+
+    if (prediction?.mood === "Worried") {
+      return "worried";
+    }
+
+    const isLowActivity =
+      cpu !== null &&
+      load !== null &&
+      cpu < LOW_CPU_THRESHOLD &&
+      load < LOW_LOAD_THRESHOLD;
+
+    if (isLowActivity) {
+      if (lowActivitySince === null) {
+        lowActivitySince = Date.now();
+      }
+    } else {
+      lowActivitySince = null;
+    }
+
+    const shouldSleep =
+      lowActivitySince !== null &&
+      Date.now() - lowActivitySince >= SLEEPING_DURATION;
+
+    if (shouldSleep) return "sleeping";
+
+    return "happy";
+  }
+
+  // =====================================
+  // 14. LIVE STATUS
+  // =====================================
+
+  let updateInProgress = false;
+
+  async function fetchJson(filename) {
+    const response = await fetch(filename + "?t=" + Date.now(), {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not read " + filename);
+    }
+
+    return response.json();
+  }
 
   async function updateLiveData() {
+    if (updateInProgress) return;
+    updateInProgress = true;
+
     try {
-      const response = await fetch("status.json?t=" + Date.now());
+      const data = await fetchJson("status.json");
+      const values = updateMetricCards(data);
 
-      if (!response.ok) {
-        throw new Error("Could not read system status");
+      updateHealthReport(data, values);
+
+      let prediction = null;
+
+      try {
+        prediction = await fetchJson("prediction.json");
+        updatePredictionCard(prediction);
+      } catch (error) {
+        console.error("Brain prediction unavailable:", error);
+        setText("prediction-status", "UNAVAILABLE");
+        setText("prediction-mood", "Unavailable");
+        setText("prediction-reason", "Waiting for Brain prediction data.");
       }
 
-      const data = await response.json();
+      automaticMood = calculateAutomaticMood(values, prediction);
+      applyMood();
 
-      // Refresh the System Health Report using the same live status reading.
-      updateHealthReport(data);
-
-      const cpuReading = Number(data.cpu);
-      const memoryReading = Number(data.memory);
-      const loadReading = Number(data.load);
-
-      // Check continuous low system activity
-
-      const isLowActivity =
-        Number.isFinite(cpuReading) &&
-        Number.isFinite(loadReading) &&
-        cpuReading < LOW_CPU_THRESHOLD &&
-        loadReading < LOW_LOAD_THRESHOLD;
-
-      if (isLowActivity) {
-        if (lowActivitySince === null) {
-          lowActivitySince = Date.now();
-        }
-      } else {
-        lowActivitySince = null;
-      }
-
-      const shouldSleep =
-        lowActivitySince !== null &&
-        Date.now() - lowActivitySince >= SLEEPING_DURATION;
-
-
-      // Update live CPU and Memory chart data
-
-      if (Number.isFinite(cpuReading)) {
-        cpuData.push(cpuReading);
-
-        if (cpuData.length > 10) {
-          cpuData.shift();
-        }
-      }
-
-      if (Number.isFinite(memoryReading)) {
-        memoryData.push(memoryReading);
-
-        if (memoryData.length > 10) {
-          memoryData.shift();
-        }
-      }
-
-      renderCharts();
-
-      const cards = document.querySelectorAll(".metric-card");
-
-      // CPU
-
-      cards[0].querySelector(".metric-value").innerHTML =
-        `${data.cpu}<span>%</span>`;
-
-      cards[0].querySelector(".metric-track i").style.width =
-        `${data.cpu}%`;
-
-      // Memory
-
-      cards[1].querySelector(".metric-value").innerHTML =
-        `${data.memory}<span>%</span>`;
-
-      cards[1].querySelector(".metric-track i").style.width =
-        `${data.memory}%`;
-
-      // Update CPU and Memory chart heading percentages
-
-      const cpuChartValue = document.querySelector("#cpu-chart")
-        ?.parentElement.querySelector(".chart-value");
-
-      const memoryChartValue = document.querySelector("#memory-chart")
-        ?.parentElement.querySelector(".chart-value");
-
-      if (cpuChartValue) {
-        cpuChartValue.textContent = `${data.cpu}%`;
-      }
-
-      if (memoryChartValue) {
-        memoryChartValue.textContent = `${data.memory}%`;
-      }
-
-      // Disk free
-
-      cards[2].querySelector(".metric-value").innerHTML =
-        `${data.disk_free}<span>%</span>`;
-
-      cards[2].querySelector(".metric-track i").style.width =
-        `${data.disk_free}%`;
-
-      // Load average
-
-      cards[3].querySelector(".metric-value").textContent =
-        Number(data.load).toFixed(2);
-
-      // Zombie processes
-
-      cards[5].querySelector(".metric-value").textContent =
-        data.zombies;
-
-      cards[5].querySelector(".metric-description").textContent =
-        data.zombies === 0
-          ? "No zombie processes"
-          : "Zombie processes detected";
-
-      // Read real Brain prediction
-
-      const predictionResponse =
-        await fetch("prediction.json?t=" + Date.now());
-
-      if (!predictionResponse.ok) {
-        throw new Error("Could not read Brain prediction");
-      }
-
-      const prediction = await predictionResponse.json();
-
-      updatePredictionCard(prediction);
-
-
-      // =====================================
-      // AUTOMATIC LUMI MOOD PRIORITY
-      // =====================================
-
-      if (data.zombies >= 1) {
-        changeMood("feverish");
-
-      } else if (data.disk_free <= 20) {
-        changeMood("hungry");
-
-      } else if (cpuReading >= 70 || loadReading >= 8) {
-        changeMood("tired");
-
-      } else if (prediction.mood === "Worried") {
-        changeMood("worried");
-
-      } else if (shouldSleep) {
-        changeMood("sleeping");
-
-      } else {
-        changeMood("happy");
-      }
-
-      console.log("Live data updated:", data);
-      console.log("Brain prediction updated:", prediction);
+      console.log("Live status updated:", data);
 
     } catch (error) {
       console.error("Live data error:", error);
+      setText("data-status", "Connection unavailable");
+    } finally {
+      updateInProgress = false;
     }
   }
 
   updateLiveData();
   setInterval(updateLiveData, 5000);
 
-
   // =====================================
-  // 11. LIVE ALERTS
+  // 15. LIVE ALERTS
   // =====================================
 
   async function updateAlerts() {
     const alertList = document.querySelector(".alert-list");
     const countBadge = document.querySelector("#alerts .count-badge");
 
-    if (!alertList) {
-      return;
-    }
+    if (!alertList) return;
 
     try {
-      const response = await fetch("alerts.json?t=" + Date.now());
+      const [sensesData, guardData] = await Promise.all([
+        fetchJson("alerts.json"),
+        fetchJson("guard_alerts.json")
+      ]);
 
-      if (!response.ok) {
-        throw new Error("Could not load alerts");
-      }
+      checkGuardDogEvents(guardData);
+      updateBondo2Message(guardData);
 
-      const data = await response.json();
-      const alerts = (data.alerts || []).slice().reverse();
+      const sensesAlerts = (sensesData.alerts || []).map(alert => ({
+        ...alert,
+        source: "Senses"
+      }));
+
+      const guardAlerts = (guardData.alerts || []).map(alert => ({
+        ...alert,
+        source: "Guard Dog"
+      }));
+
+      const allAlerts = [...sensesAlerts, ...guardAlerts]
+        .sort((a, b) =>
+          new Date(b.timestamp) - new Date(a.timestamp)
+        );
+
+      const latestAlerts = allAlerts.slice(0, 5);
 
       alertList.innerHTML = "";
 
       if (countBadge) {
-        countBadge.textContent = alerts.length;
+        countBadge.textContent = latestAlerts.length;
       }
 
-      if (alerts.length === 0) {
+      if (latestAlerts.length === 0) {
         alertList.innerHTML = `
           <div class="alert-item success">
             <span class="alert-symbol">✓</span>
@@ -804,17 +785,12 @@
             </div>
           </div>
         `;
-
         return;
       }
 
-      alerts.forEach(alert => {
+      latestAlerts.forEach(alert => {
         const item = document.createElement("div");
         item.className = "alert-item warning";
-
-        const time = alert.timestamp
-          ? alert.timestamp.slice(11, 16)
-          : "";
 
         const symbol = document.createElement("span");
         symbol.className = "alert-symbol";
@@ -823,10 +799,10 @@
         const content = document.createElement("div");
 
         const title = document.createElement("strong");
-        title.textContent = alert.message;
+        title.textContent = alert.message || "System alert";
 
         const description = document.createElement("small");
-        description.textContent = "Recorded by system monitor";
+        description.textContent = `Recorded by ${alert.source}`;
 
         content.appendChild(title);
         content.appendChild(description);
@@ -834,9 +810,9 @@
         item.appendChild(symbol);
         item.appendChild(content);
 
-        if (time) {
+        if (alert.timestamp) {
           const timeElement = document.createElement("time");
-          timeElement.textContent = time;
+          timeElement.textContent = alert.timestamp.slice(11, 16);
           item.appendChild(timeElement);
         }
 

@@ -14,412 +14,357 @@
 </head>
 
 <body>
-  <div class="app-shell">
+<div class="app-shell">
 
-    <aside class="sidebar">
-      <a href="#home" class="brand">
-        <span class="brand-icon">✦</span>
-        <span>SysPet<small>YOUR SYSTEM COMPANION</small></span>
-      </a>
+  <aside class="sidebar">
+    <a href="#home" class="brand">
+      <span class="brand-icon">✦</span>
+      <span>SysPet<small>YOUR SYSTEM COMPANION</small></span>
+    </a>
 
-      <div class="nav-label">WORKSPACE</div>
+    <div class="nav-label">WORKSPACE</div>
 
-      <nav>
-        <a href="#home" class="nav-link active"><span>⌂</span> Overview</a>
-        <a href="#metrics" class="nav-link"><span>▦</span> System metrics</a>
-        <a href="#performance" class="nav-link"><span>⌁</span> Performance</a>
-        <a href="#alerts" class="nav-link"><span>♧</span> Alerts</a>
-        <a href="#prediction" class="nav-link"><span>✧</span> Prediction</a>
-        <a href="#report" class="nav-link"><span>▤</span> Health report</a>
-      </nav>
+    <nav>
+      <a href="#home" class="nav-link active"><span>⌂</span> Overview</a>
+      <a href="#metrics" class="nav-link"><span>▦</span> System metrics</a>
+      <a href="#performance" class="nav-link"><span>⌁</span> Performance</a>
+      <a href="#alerts" class="nav-link"><span>♧</span> Alerts</a>
+      <a href="#prediction" class="nav-link"><span>✧</span> Prediction</a>
+      <a href="#report" class="nav-link"><span>▤</span> Health report</a>
+    </nav>
 
-      <div class="sidebar-bottom">
-        <div class="mini-status">
-          <span class="status-dot"></span>
-          <div>
-            <strong>Monitoring preview</strong>
-            <small>Demo interface</small>
-          </div>
-        </div>
-
-        <div class="sidebar-footer">SysPet · Lumi Project</div>
-      </div>
-    </aside>
-
-    <main class="main-content" id="home">
-
-      <header class="topbar">
+    <div class="sidebar-bottom">
+      <div class="mini-status">
+        <span class="status-dot"></span>
         <div>
-          <p class="eyebrow">YOUR PERSONAL SYSTEM COMPANION</p>
-          <h1>Good day! <span>✦</span></h1>
-          <p class="subheading">Here's what's happening inside your computer.</p>
+          <strong>Monitoring active</strong>
+          <small>Live system data</small>
         </div>
+      </div>
+      <div class="sidebar-footer">SysPet · Lumi Project</div>
+    </div>
+  </aside>
 
-        <div class="topbar-right">
-          <span class="preview-tag">PREVIEW MODE</span>
-          <div class="avatar">L</div>
-        </div>
-      </header>
+  <main class="main-content" id="home">
 
-      <!-- LUMI HERO -->
-      <section class="hero-panel" data-mood="happy">
-        <div class="hero-glow"></div>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL SYSTEM COMPANION</p>
+        <h1>Good day! <span>✦</span></h1>
+        <p class="subheading">Here's what's happening inside your computer.</p>
+      </div>
 
-        <div class="hero-copy">
-          <div class="online-label">
-            <span></span> YOUR COMPANION IS HERE
+      <!-- BONDO2 REPLACES LIVE MODE AND AVATAR -->
+      <div class="topbar-right">
+        <div class="bondo2-container">
+          <div class="bondo2-bubble" id="bondo2-message">
+            Security level: handsome and healthy.
           </div>
-
-          <p class="hello">Hi, I'm</p>
-
-          <h2>Lumi<span>✦</span></h2>
-
-          <div class="mood-line">
-            <span>Currently feeling</span>
-            <strong id="lumi-mood">Happy</strong>
-          </div>
-
-          <div class="lumi-ascii" id="lumi-ascii">(^_^)</div>
-
-          <p class="lumi-message" id="lumi-message">
-            Everything feels right!
-          </p>
-
-          <div class="health-pill">
-            <div class="health-icon">♡</div>
-            <div>
-              <strong id="lumi-health">System healthy</strong>
-              <small>Overall system status</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="lumi-stage" id="lumi-stage">
-
-          <!-- TIME OF DAY SPEECH BUBBLE -->
-          <div class="lumi-greeting-bubble" id="lumi-time-greeting">
-            Good afternoon! How is your day going?
-            <span class="bubble-sparkle">✦</span>
-          </div>
-
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-
-          <div class="sparkle sparkle-one">✦</div>
-          <div class="sparkle sparkle-two">✧</div>
-          <div class="sparkle sparkle-three">✦</div>
 
           <img
-            src="assets/lumi-happy.png"
-            alt="Lumi the unicorn"
-            class="lumi-image"
-            id="lumi-image"
+            src="assets/bondo2.png"
+            alt="Bondo2 Guard Dog"
+            class="bondo2-image"
+            id="bondo2-image"
           >
+          <p class="bondo2-intro">Hi, meet Bondo2!</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- LUMI HERO -->
+    <section class="hero-panel" data-mood="happy">
+      <div class="hero-glow"></div>
+
+      <div class="hero-copy">
+        <div class="online-label">
+          <span></span> YOUR COMPANION IS HERE
         </div>
 
-        <div class="mood-preview">
-          <span>MOOD PREVIEW</span>
+        <p class="hello">Hi, I'm</p>
+        <h2>Lumi<span>✦</span></h2>
 
-          <select id="mood-selector" aria-label="Preview Lumi mood">
-            <option value="happy">Happy</option>
-            <option value="tired">Tired</option>
-            <option value="hungry">Hungry</option>
-            <option value="feverish">Feverish</option>
-            <option value="scared">Scared</option>
-            <option value="worried">Worried</option>
-            <option value="sleeping">Sleeping</option>
-          </select>
+        <div class="mood-line">
+          <span>Currently feeling</span>
+          <strong id="lumi-mood">Happy</strong>
         </div>
-      </section>
 
-      <!-- METRICS -->
-      <section id="metrics">
-        <div class="section-heading">
+        <div class="lumi-ascii" id="lumi-ascii">(^_^)</div>
+
+        <p class="lumi-message" id="lumi-message">
+          Waiting for live system data...
+        </p>
+
+        <div class="health-pill">
+          <div class="health-icon">♡</div>
           <div>
-            <p class="eyebrow">LIVE SYSTEM STATUS</p>
-            <h2>System overview</h2>
+            <strong id="lumi-health">System healthy</strong>
+            <small>Overall system status</small>
           </div>
+        </div>
+      </div>
 
-          <span class="section-note">Sample readings</span>
+      <div class="lumi-stage" id="lumi-stage">
+        <div class="lumi-greeting-bubble" id="lumi-time-greeting">
+          Hello! Ready for a fresh start?
+          <span class="bubble-sparkle">✦</span>
         </div>
 
-        <div class="metrics-grid">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
 
-          <article class="metric-card">
-            <div class="metric-top">
-              <span class="metric-icon purple">▤</span>
-              <span class="metric-label">CPU USAGE</span>
-            </div>
-            <div class="metric-value">42<span>%</span></div>
-            <div class="metric-track"><i style="width:42%"></i></div>
-            <small>Processor utilization</small>
-          </article>
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✧</div>
+        <div class="sparkle sparkle-three">✦</div>
 
-          <article class="metric-card">
-            <div class="metric-top">
-              <span class="metric-icon pink">▥</span>
-              <span class="metric-label">MEMORY</span>
-            </div>
-            <div class="metric-value">64<span>%</span></div>
-            <div class="metric-track pink-track"><i style="width:64%"></i></div>
-            <small>RAM usage</small>
-          </article>
+        <img
+          src="assets/lumi-happy.png"
+          alt="Lumi the unicorn"
+          class="lumi-image"
+          id="lumi-image"
+        >
+      </div>
 
-          <article class="metric-card">
-            <div class="metric-top">
-              <span class="metric-icon orange">▣</span>
-              <span class="metric-label">DISK FREE</span>
-            </div>
-            <div class="metric-value">58<span>%</span></div>
-            <div class="metric-track orange-track"><i style="width:58%"></i></div>
-            <small>Available disk space</small>
-          </article>
+      <div class="mood-preview">
+        <span>MOOD PREVIEW</span>
+        <select id="mood-selector" aria-label="Preview Lumi mood">
+          <option value="auto">Automatic</option>
+          <option value="happy">Happy</option>
+          <option value="tired">Tired</option>
+          <option value="hungry">Hungry</option>
+          <option value="feverish">Feverish</option>
+          <option value="scared">Scared</option>
+          <option value="worried">Worried</option>
+          <option value="sleeping">Sleeping</option>
+        </select>
+      </div>
+    </section>
 
-          <article class="metric-card">
-            <div class="metric-top">
-              <span class="metric-icon blue">⌁</span>
-              <span class="metric-label">LOAD AVERAGE</span>
-            </div>
-            <div class="metric-value">2.35</div>
-            <div class="metric-description">Last 1 minute</div>
-            <small>System workload</small>
-          </article>
-
-          <article class="metric-card">
-            <div class="metric-top">
-              <span class="metric-icon green">⇅</span>
-              <span class="metric-label">NETWORK</span>
-            </div>
-            <div class="metric-value metric-network">↓ 1.2 <span>MB/s</span></div>
-            <div class="network-sub">↑ 0.4 MB/s sent</div>
-            <small>Network activity</small>
-          </article>
-
-          <article class="metric-card">
-            <div class="metric-top">
-              <span class="metric-icon lavender">◉</span>
-              <span class="metric-label">ZOMBIE PROCESSES</span>
-            </div>
-            <div class="metric-value">0</div>
-            <div class="metric-description good-text">No zombie processes</div>
-            <small>System process status</small>
-          </article>
-
+    <!-- METRICS -->
+    <section id="metrics">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE SYSTEM STATUS</p>
+          <h2>System overview</h2>
         </div>
-      </section>
+        <span class="section-note" id="data-status">Waiting for data...</span>
+      </div>
 
-      <!-- PERFORMANCE -->
-      <section id="performance">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">SYSTEM ACTIVITY</p>
-            <h2>Performance overview</h2>
+      <div class="metrics-grid">
+
+        <article class="metric-card" id="cpu-card">
+          <div class="metric-top">
+            <span class="metric-icon purple">▤</span>
+            <span class="metric-label">CPU USAGE</span>
           </div>
+          <div class="metric-value" id="cpu-value">--<span>%</span></div>
+          <div class="metric-track"><i id="cpu-bar" style="width:0%"></i></div>
+          <small>Processor utilization</small>
+        </article>
 
-          <span class="section-note">Last 60 minutes · Demo</span>
+        <article class="metric-card" id="memory-card">
+          <div class="metric-top">
+            <span class="metric-icon pink">▥</span>
+            <span class="metric-label">MEMORY</span>
+          </div>
+          <div class="metric-value" id="memory-value">--<span>%</span></div>
+          <div class="metric-track pink-track"><i id="memory-bar" style="width:0%"></i></div>
+          <small>RAM usage</small>
+        </article>
+
+        <article class="metric-card" id="disk-card">
+          <div class="metric-top">
+            <span class="metric-icon orange">▣</span>
+            <span class="metric-label">DISK FREE</span>
+          </div>
+          <div class="metric-value" id="disk-value">--<span>%</span></div>
+          <div class="metric-track orange-track"><i id="disk-bar" style="width:0%"></i></div>
+          <small>Available disk space</small>
+        </article>
+
+        <article class="metric-card" id="load-card">
+          <div class="metric-top">
+            <span class="metric-icon blue">⌁</span>
+            <span class="metric-label">LOAD AVERAGE</span>
+          </div>
+          <div class="metric-value" id="load-value">--</div>
+          <div class="metric-description">Last 1 minute</div>
+          <small>System workload</small>
+        </article>
+
+        <article class="metric-card" id="network-card">
+          <div class="metric-top">
+            <span class="metric-icon green">⇅</span>
+            <span class="metric-label">NETWORK</span>
+          </div>
+          <div class="metric-value metric-network" id="download-value">↓ -- <span>MB/s</span></div>
+          <div class="network-sub" id="upload-value">↑ -- MB/s sent</div>
+          <small>Network activity</small>
+        </article>
+
+        <article class="metric-card" id="zombie-card">
+          <div class="metric-top">
+            <span class="metric-icon lavender">◉</span>
+            <span class="metric-label">ZOMBIE PROCESSES</span>
+          </div>
+          <div class="metric-value" id="zombie-value">--</div>
+          <div class="metric-description" id="zombie-description">Waiting for data</div>
+          <small>System process status</small>
+        </article>
+
+        <article class="metric-card" id="temperature-card">
+          <div class="metric-top">
+            <span class="metric-icon orange">♨</span>
+            <span class="metric-label">CPU TEMPERATURE</span>
+          </div>
+          <div class="metric-value" id="temperature-value">N/A</div>
+          <div class="metric-description" id="temperature-description">Sensor unavailable</div>
+          <small>CPU thermal status</small>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section id="performance">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SYSTEM ACTIVITY</p>
+          <h2>Performance overview</h2>
         </div>
+        <span class="section-note">Recent live readings</span>
+      </div>
 
-        <div class="performance-grid">
-
-          <article class="panel chart-panel">
-            <div class="panel-heading">
-              <div>
-                <h3>CPU usage</h3>
-                <p>Processor utilization over time</p>
-              </div>
-              <span class="chart-value">42%</span>
-            </div>
-
-            <canvas id="cpu-chart"></canvas>
-          </article>
-
-          <article class="panel chart-panel">
-            <div class="panel-heading">
-              <div>
-                <h3>Memory usage</h3>
-                <p>RAM utilization over time</p>
-              </div>
-              <span class="chart-value pink-text">64%</span>
-            </div>
-
-            <canvas id="memory-chart"></canvas>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ALERTS AND PREDICTION -->
-      <section class="bottom-grid">
-
-        <article class="panel" id="alerts">
+      <div class="performance-grid">
+        <article class="panel chart-panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">RECENT ACTIVITY</p>
-              <h2>Latest alerts</h2>
+              <h3>CPU usage</h3>
+              <p>Processor utilization over time</p>
             </div>
-
-            <span class="count-badge">5</span>
+            <span class="chart-value" id="cpu-chart-value">--%</span>
           </div>
-
-          <div class="alert-list">
-
-            <div class="alert-item warning">
-              <span class="alert-symbol">!</span>
-              <div>
-                <strong>Memory usage increased</strong>
-                <small>Memory usage reached 64%</small>
-              </div>
-              <time>2 min ago</time>
-            </div>
-
-            <div class="alert-item success">
-              <span class="alert-symbol">✓</span>
-              <div>
-                <strong>Disk status normal</strong>
-                <small>Disk space is within safe limits</small>
-              </div>
-              <time>8 min ago</time>
-            </div>
-
-            <div class="alert-item info">
-              <span class="alert-symbol">↗</span>
-              <div>
-                <strong>CPU activity detected</strong>
-                <small>CPU usage returned to normal</small>
-              </div>
-              <time>14 min ago</time>
-            </div>
-
-            <div class="alert-item warning">
-              <span class="alert-symbol">!</span>
-              <div>
-                <strong>High system activity</strong>
-                <small>Load average increased temporarily</small>
-              </div>
-              <time>21 min ago</time>
-            </div>
-
-            <div class="alert-item success">
-              <span class="alert-symbol">✓</span>
-              <div>
-                <strong>System check completed</strong>
-                <small>No unusual process activity</small>
-              </div>
-              <time>35 min ago</time>
-            </div>
-
-          </div>
+          <canvas id="cpu-chart"></canvas>
         </article>
 
-        <!-- REAL BRAIN PREDICTION -->
-        <article class="panel prediction-panel" id="prediction">
-          <p class="eyebrow">THE BRAIN · FORECAST</p>
-          <h2>What's coming next?</h2>
-
-          <div class="prediction-visual">
-            <div class="prediction-icon">✧</div>
-
+        <article class="panel chart-panel">
+          <div class="panel-heading">
             <div>
-              <span>Predicted system mood</span>
-              <strong id="prediction-mood">Loading...</strong>
+              <h3>Memory usage</h3>
+              <p>RAM utilization over time</p>
             </div>
-
-            <span class="confidence" id="prediction-status">LIVE</span>
+            <span class="chart-value pink-text" id="memory-chart-value">--%</span>
           </div>
-
-          <p class="prediction-text" id="prediction-reason">
-            Waiting for Brain prediction...
-          </p>
-
-          <div class="prediction-metrics" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;">
-            <div>
-              <span>CPU</span>
-              <strong id="predicted-cpu">--</strong>
-            </div>
-
-            <div>
-              <span>Memory</span>
-              <strong id="predicted-memory">--</strong>
-            </div>
-
-            <div>
-              <span>Disk Free</span>
-              <strong id="predicted-disk">--</strong>
-            </div>
-
-            <div>
-              <span>Load</span>
-              <strong id="predicted-load">--</strong>
-            </div>
-          </div>
-
-          <div class="prediction-footer">
-            <span>◷</span> Forecast horizon:
-            <strong id="prediction-horizon">30 minutes</strong>
-          </div>
+          <canvas id="memory-chart"></canvas>
         </article>
+      </div>
+    </section>
 
-      </section>
+    <!-- ALERTS AND PREDICTION -->
+    <section class="bottom-grid">
 
-      <!-- SYSTEM HEALTH REPORT -->
-      <section class="panel report-panel" id="report">
-
+      <article class="panel" id="alerts">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">SYSTEM SUMMARY</p>
-            <h2>System health report</h2>
-            <p class="report-subtitle">
-              A live summary of your computer's condition.
-            </p>
+            <p class="eyebrow">RECENT ACTIVITY</p>
+            <h2>Latest alerts</h2>
           </div>
+          <span class="count-badge">0</span>
+        </div>
+        <div class="alert-list">
+          <div class="alert-item info">
+            <span class="alert-symbol">…</span>
+            <div>
+              <strong>Loading alerts</strong>
+              <small>Waiting for system monitor</small>
+            </div>
+          </div>
+        </div>
+      </article>
 
-          <span class="report-status" id="report-status-badge">
-            <i></i>
-            <span id="report-status-label">Loading...</span>
-          </span>
+      <article class="panel prediction-panel" id="prediction">
+        <p class="eyebrow">THE BRAIN · FORECAST</p>
+        <h2>What's coming next?</h2>
+
+        <div class="prediction-visual">
+          <div class="prediction-icon">✧</div>
+          <div>
+            <span>Predicted system mood</span>
+            <strong id="prediction-mood">Loading...</strong>
+          </div>
+          <span class="confidence" id="prediction-status">WAITING</span>
         </div>
 
-        <div class="report-grid">
+        <p class="prediction-text" id="prediction-reason">
+          Waiting for Brain prediction...
+        </p>
 
-          <div class="report-stat">
-            <span>Overall status</span>
-            <strong id="report-overall-status">Loading...</strong>
-          </div>
-
-          <div class="report-stat">
-            <span>Current CPU</span>
-            <strong id="report-cpu">--</strong>
-          </div>
-
-          <div class="report-stat">
-            <span>Current memory</span>
-            <strong id="report-memory">--</strong>
-          </div>
-
-          <div class="report-stat">
-            <span>Zombie processes</span>
-            <strong id="report-zombies">--</strong>
-          </div>
-
+        <div class="prediction-metrics" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;">
+          <div><span>CPU</span><strong id="predicted-cpu">--</strong></div>
+          <div><span>Memory</span><strong id="predicted-memory">--</strong></div>
+          <div><span>Disk Free</span><strong id="predicted-disk">--</strong></div>
+          <div><span>Load</span><strong id="predicted-load">--</strong></div>
         </div>
 
-        <div class="report-note">
-          <span>✦</span>
-          <p id="report-note-text">
-            Collecting live system information...
-          </p>
+        <div class="prediction-footer">
+          <span>◷</span> Forecast horizon:
+          <strong id="prediction-horizon">30 minutes</strong>
+        </div>
+      </article>
+    </section>
+
+    <!-- HEALTH REPORT -->
+    <section class="panel report-panel" id="report">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">SYSTEM SUMMARY</p>
+          <h2>System health report</h2>
+          <p class="report-subtitle">A live summary of your computer's condition.</p>
         </div>
 
-      </section>
+        <span class="report-status" id="report-status-badge">
+          <i></i>
+          <span id="report-status-label">Loading...</span>
+        </span>
+      </div>
 
-      <footer class="page-footer">
-        <span>✦ SysPet · Lumi</span>
-        <span>Made to keep your system company.</span>
-      </footer>
+      <div class="report-grid">
+        <div class="report-stat">
+          <span>Overall status</span>
+          <strong id="report-overall-status">Loading...</strong>
+        </div>
+        <div class="report-stat">
+          <span>Current CPU</span>
+          <strong id="report-cpu">--</strong>
+        </div>
+        <div class="report-stat">
+          <span>Current memory</span>
+          <strong id="report-memory">--</strong>
+        </div>
+        <div class="report-stat">
+          <span>Zombie processes</span>
+          <strong id="report-zombies">--</strong>
+        </div>
+        <div class="report-stat">
+          <span>CPU temperature</span>
+          <strong id="report-temperature">N/A</strong>
+        </div>
+      </div>
 
-    </main>
-  </div>
+      <div class="report-note">
+        <span>✦</span>
+        <p id="report-note-text">Collecting live system information...</p>
+      </div>
+    </section>
 
-  <script src="script.js"></script>
+    <footer class="page-footer">
+      <span>✦ SysPet · Lumi</span>
+      <span>Made to keep your system company.</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

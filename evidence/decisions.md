@@ -146,3 +146,53 @@ Options: Use calculated values directly or restrict them to valid ranges.
 Choice: Keep percentages between 0 and 100 and prevent negative predictions.
 
 Reason: CPU usage, memory usage and disk free percentages cannot exceed 100%. Load average is not a percentage, so it does not have the same upper limit.
+
+## Face and Guard Dog Decisions – Yaraaa
+
+### Decision 17: Lumi's Facial Expressions
+
+Options: Text-only expressions or facial images.
+
+Choice: Use facial images with expressions.
+
+Reason: I wanted Lumi to have a more interactive and recognizable personality instead of displaying only text.
+
+### Decision 18: Mood-Based Interface
+
+Options: Static face or dynamically changing moods.
+
+Choice: Dynamically changing moods.
+
+Reason: Lumi should react to the current system condition and display the matching facial expression.
+
+### Decision 19: Mood Priority
+
+Options: Check mood conditions without priority or use an ordered priority system.
+
+Choice: Use an ordered priority system.
+
+Reason: Some system conditions are more important than normal states. I wanted Lumi to display the most important active mood.
+
+### Decision 20: Sleeping Mood
+
+Options: Display Sleeping whenever CPU usage is low or require low CPU usage and low load for a continuous period.
+
+Choice: Require CPU usage below 20% and load average below 1 for three continuous minutes.
+
+Reason: Low CPU usage in one reading does not always mean the system is inactive.
+
+### Decision 21: Security Events and Lumi
+
+Options: Display security alerts only or connect security events to Lumi's expressions.
+
+Choice: Connect security events to Lumi's expressions.
+
+Reason: I wanted Lumi to react visually when Guard Dog detects security-related events, such as failed login attempts.
+
+### Decision 22: Dashboard Design
+
+Options: Display only system readings or combine readings with Lumi's face and alerts.
+
+Choice: Combine system readings, Lumi's face, alerts, and predictions in one dashboard.
+
+Reason: This makes system monitoring easier to understand and more interactive.

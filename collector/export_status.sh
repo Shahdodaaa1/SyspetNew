@@ -53,7 +53,8 @@ END {
     printf "  \"network_tx\": %s,\n", v[7]
     printf "  \"download_speed\": %.4f,\n", rx_speed
     printf "  \"upload_speed\": %.4f,\n", tx_speed
-    printf "  \"zombies\": %s\n", v[8]
+    printf "  \"zombies\": %s,\n", v[8]
+    printf "  \"temperature\": \"%s\"\n", v[9]
     printf "}\n"
 }
 ' "$HISTORY" > "$OUTPUT"

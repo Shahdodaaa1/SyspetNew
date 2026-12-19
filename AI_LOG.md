@@ -61,3 +61,33 @@ I tested the Brain during normal usage, CPU stress and recovery.
 I also tested historical readings, missing files and insufficient data.
 
 I documented the results and limitations instead of assuming that every prediction would be accurate.
+
+## Face and Guard Dog Development
+
+Date: December 2026
+
+### ChatGPT
+
+I used ChatGPT to understand the Face and Guard Dog requirements and get help implementing my assigned components.
+
+For the Face component, I asked for help with:
+
+- Designing Lumi's seven facial expressions.
+- Connecting the face interface to live system readings.
+- Implementing mood-changing conditions.
+- Displaying system information and alerts on the dashboard.
+- Improving the layout and fixing JavaScript and CSS issues.
+
+For the Guard Dog component, I asked for help with:
+
+- Understanding the security monitoring script.
+- Explaining Bash commands and fixing errors.
+- Testing security alerts and checking their integration with Lumi.
+
+### Changes and Testing
+
+I reviewed the suggested changes and tested the implementation on my Ubuntu VirtualBox environment.
+
+I adjusted the code based on the actual test results and checked that Lumi reacted correctly to system conditions and security events.
+
+I also checked the dashboard and saved screenshots and testing evidence.

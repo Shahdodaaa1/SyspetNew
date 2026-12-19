@@ -1081,3 +1081,134 @@ section { margin-top: 38px; }
     font-size: 11px;
   }
 }
+/* BONDO2 - SMALL FLOATING LOGO */
+
+.bondo2-container {
+  position: fixed;
+  right: 20px;
+  bottom: 15px;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  width: 65px;
+  pointer-events: none;
+}
+
+.bondo2-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(70, 48, 95, 0.2));
+}
+
+.bondo2-bubble {
+  width: 135px;
+  padding: 7px 9px;
+  border-radius: 12px;
+
+  background: #f5f0fc;
+  color: #7656ad;
+  border: 1px solid #d5c6e5;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+
+  box-shadow: 0 3px 10px rgba(70, 48, 95, 0.12);
+}
+
+@media (max-width: 760px) {
+  .bondo2-container {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .bondo2-image {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* BONDO2 - TOPBAR LOGO */
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bondo2-container {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  pointer-events: auto;
+}
+
+.bondo2-image {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 5px rgba(70, 48, 95, 0.2));
+}
+
+.bondo2-bubble {
+  width: auto;
+  max-width: 145px;
+  padding: 7px 10px;
+  border-radius: 12px;
+
+  background: #f5f0fc;
+  color: #7656ad;
+  border: 1px solid #d5c6e5;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+
+  box-shadow: 0 3px 10px rgba(70, 48, 95, 0.10);
+}
+
+@media (max-width: 760px) {
+  .bondo2-image {
+    width: 45px;
+    height: 45px;
+  }
+
+  .bondo2-bubble {
+    max-width: 105px;
+    font-size: 9px;
+    padding: 5px 7px;
+  }
+}
+.bondo2-image {
+  width: 110px;
+  height: 110px;
+}
+
+.bondo2-bubble {
+  max-width: 190px;
+  font-size: 12px;
+  padding: 9px 12px;
+}
+#lumi-message {
+  white-space: pre-line;
+}
+.bondo2-intro {
+  font-size: 13px;
+  color: #7656ad;
+  text-align: center;
+  margin-top: 5px;
+  font-weight: 600;
+}
