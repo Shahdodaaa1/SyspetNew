@@ -1,0 +1,38 @@
+===== Real CPU Stress Test =====
+shahdodaa
+shahdodaa-VirtualBox
+Thu Dec 17 05:07:12 PM EET 2026
+Virtual CPUs: 4
+===== Baseline =====
+===== CPU Stress Started =====
+Thu Dec 17 05:07:22 PM EET 2026
+===== CPU Stress Finished =====
+Thu Dec 17 05:09:29 PM EET 2026
+===== Recovery =====
+===== Real CPU Readings =====
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797520036,2.85,11.38,72.22,0.56,165572,225545,0,NA
+1797520041,1.26,11.37,72.22,0.60,166373,226308,0,NA
+1797520080,0.53,11.41,72.22,4.93,166373,226308,0,NA
+1797520088,4.62,11.36,72.22,7.55,166667,227372,0,NA
+1797520090,15.84,11.48,72.22,7.82,166897,227602,0,NA
+1797520169,1.64,11.51,72.22,21.67,166897,227832,0,NA
+1797520170,10.99,11.52,72.22,20.34,167357,228062,0,NA
+1797520176,16.01,11.51,72.22,18.87,167421,228122,0,NA
+1797520180,9.58,11.51,72.22,17.36,167555,228382,0,NA
+1797520185,1.14,11.52,72.22,15.97,167555,228382,0,NA
+===== Maximum CPU Usage =====
+16.01%
+===== Maximum Collection Gap =====
+79 seconds
+===== Latest Alerts =====
+2026-12-16 13:33:15 | Tired: CPU usage is 79.25%
+2026-12-16 13:36:18 | Warning: 1 zombie processes detected
+2026-12-16 13:37:36 | Tired: Load average is 8.30
+2026-12-16 13:37:41 | Recovery: load returned to normal
+2026-12-16 14:09:14 | Warning: 1 zombie processes detected
+2026-12-17 16:37:51 | Warning: 5 zombie processes detected
+2026-12-17 16:37:51 | Feverish: 5 zombie processes detected (CPU temperature unavailable)
+2026-12-17 16:38:18 | Recovery: zombies returned to normal
+2026-12-17 16:38:18 | Recovery: feverish returned to normal
+2026-12-17 17:09:29 | Tired: Load average is 21.67

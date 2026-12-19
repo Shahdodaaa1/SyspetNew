@@ -1,0 +1,13 @@
+===== Real CPU Stress Test =====
+shahdodaa
+shahdodaa-VirtualBox
+Wed Dec 16 01:29:16 PM EET 2026
+===== Baseline =====
+===== CPU Stress Started =====
+Wed Dec 16 01:29:31 PM EET 2026
+===== CPU Stress Finished =====
+Wed Dec 16 01:32:38 PM EET 2026
+===== Recovery =====
+===== Saving Real Evidence =====
+===== CPU Test Results =====
+Maximum CPU usage: 68.50%

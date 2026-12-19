@@ -1,0 +1,302 @@
+===== Real Senses and Brain Integration =====
+shahdodaa
+shahdodaa-VirtualBox
+Wed Dec 16 02:16:15 PM EET 2026
+===== Lumi Automatic Brain =====
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+Prediction horizon: 30 minutes
+Update interval: 5 seconds
+
+===== Wed Dec 16 02:16:15 PM EET 2026 =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 464
+Continuous window: 894 seconds
+
+Metric: Memory usage
+Historical baseline: 9.76
+Recent average: 9.76
+Current value: 9.88
+Trend per minute: 0.0000
+Predicted value: 9.76
+Threshold: 80.00
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.30
+Recent average: 0.32
+Current value: 0.51
+Trend per minute: 0.0023
+Predicted value: 0.39
+Threshold: 8.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.97
+Recent average: 5.33
+Current value: 11.58
+Trend per minute: 0.3104
+Predicted value: 14.64
+Threshold: 70.00
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: -0.0000
+Predicted value: 72.30
+Threshold: 20.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+
+===== Wed Dec 16 02:16:20 PM EET 2026 =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 465
+Continuous window: 899 seconds
+
+Metric: Memory usage
+Historical baseline: 9.76
+Recent average: 9.76
+Current value: 9.90
+Trend per minute: 0.0002
+Predicted value: 9.77
+Threshold: 80.00
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.30
+Recent average: 0.33
+Current value: 0.55
+Trend per minute: 0.0033
+Predicted value: 0.43
+Threshold: 8.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.96
+Recent average: 5.62
+Current value: 18.92
+Trend per minute: 0.3491
+Predicted value: 16.10
+Threshold: 70.00
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: -0.0000
+Predicted value: 72.30
+Threshold: 20.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+
+===== Wed Dec 16 02:16:25 PM EET 2026 =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 466
+Continuous window: 899 seconds
+
+Metric: Memory usage
+Historical baseline: 9.76
+Recent average: 9.76
+Current value: 9.90
+Trend per minute: 0.0005
+Predicted value: 9.78
+Threshold: 80.00
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.30
+Recent average: 0.33
+Current value: 0.50
+Trend per minute: 0.0042
+Predicted value: 0.46
+Threshold: 8.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.96
+Recent average: 5.91
+Current value: 18.06
+Trend per minute: 0.3864
+Predicted value: 17.50
+Threshold: 70.00
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: -0.0000
+Predicted value: 72.30
+Threshold: 20.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+
+===== Wed Dec 16 02:16:31 PM EET 2026 =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 467
+Continuous window: 899 seconds
+
+Metric: Memory usage
+Historical baseline: 9.76
+Recent average: 9.77
+Current value: 9.91
+Trend per minute: 0.0008
+Predicted value: 9.79
+Threshold: 80.00
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.30
+Recent average: 0.34
+Current value: 0.46
+Trend per minute: 0.0049
+Predicted value: 0.48
+Threshold: 8.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.96
+Recent average: 5.98
+Current value: 5.44
+Trend per minute: 0.3961
+Predicted value: 17.87
+Threshold: 70.00
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: -0.0000
+Predicted value: 72.30
+Threshold: 20.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+
+===== Wed Dec 16 02:16:36 PM EET 2026 =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 468
+Continuous window: 900 seconds
+
+Metric: Memory usage
+Historical baseline: 9.76
+Recent average: 9.77
+Current value: 9.92
+Trend per minute: 0.0011
+Predicted value: 9.80
+Threshold: 80.00
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.30
+Recent average: 0.34
+Current value: 0.42
+Trend per minute: 0.0056
+Predicted value: 0.51
+Threshold: 8.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.97
+Recent average: 6.18
+Current value: 12.78
+Trend per minute: 0.4216
+Predicted value: 18.82
+Threshold: 70.00
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: -0.0000
+Predicted value: 72.30
+Threshold: 20.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+===== Latest Prediction =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 468
+Continuous window: 900 seconds
+
+Metric: Memory usage
+Historical baseline: 9.76
+Recent average: 9.77
+Current value: 9.92
+Trend per minute: 0.0011
+Predicted value: 9.80
+Threshold: 80.00
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.30
+Recent average: 0.34
+Current value: 0.42
+Trend per minute: 0.0056
+Predicted value: 0.51
+Threshold: 8.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 2.97
+Recent average: 6.18
+Current value: 12.78
+Trend per minute: 0.4216
+Predicted value: 18.82
+Threshold: 70.00
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: -0.0000
+Predicted value: 72.30
+Threshold: 20.00
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+===== Latest Senses Readings =====
+1797423376,18.92,9.90,72.30,0.55,31832088,1212596,1,NA
+1797423381,18.06,9.90,72.30,0.50,31832088,1212596,1,NA
+1797423386,5.44,9.91,72.30,0.46,31832088,1212596,1,NA
+1797423392,12.78,9.92,72.30,0.42,31832318,1213260,1,NA
+1797423397,6.40,9.92,72.30,0.47,31832382,1213320,1,NA

@@ -1,0 +1,21 @@
+Disk Monitoring Test - Yaraa
+
+Environment:
+- Username: yaraa
+- Hostname: YaraUbuntu
+- Operating System: Ubuntu running in VirtualBox
+
+Experiment:
+- Created a temporary 1 GB file using: fallocate -l 1G disk-test.tmp
+- Checked disk usage before and after creating the file.
+- Deleted the temporary file after the test.
+
+Observed Results:
+- Initial disk usage: 49%.
+- Disk usage during the test: 53%.
+- Available disk space decreased from 12 GB to 11 GB.
+- Lumi remained Happy because disk free space stayed above the 20% Hungry threshold.
+- After deleting the temporary file, disk usage returned to 49%.
+
+Result:
+The disk monitoring readings changed correctly. The Hungry mood threshold was not reached.
