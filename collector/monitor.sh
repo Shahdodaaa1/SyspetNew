@@ -1,151 +1,152 @@
 #!/bin/bash
 
-# SysPet - Lumi
-# Automatic system monitoring
-
 export LC_ALL=C
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || exit 1
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || exit 1
 
-# Prevent multiple monitor instances
-exec 9>"$SCRIPT_DIR/monitor.lock" || exit 1
+HISTORY="$DIR/history.csv"
+ALERTS="$DIR/alerts.log"
 
-if ! flock -n 9; then
-    echo "Could not acquire monitor lock."
-    exit 1
-fi
-
+# Monitoring interval
 INTERVAL=5
 
 # Alert thresholds
 CPU_LIMIT=70
 MEMORY_LIMIT=80
 DISK_LIMIT=20
-LOAD_LIMIT=8.0
-ZOMBIE_LIMIT=1
+LOAD_LIMIT=8
+ZOMBIE_LIMIT=3
+TEMP_LIMIT=70
 
-HISTORY="$SCRIPT_DIR/history.csv"
-ALERTS="$SCRIPT_DIR/alerts.log"
+# Prevent duplicate monitors
+exec 9>"$DIR/monitor.lock" || exit 1
 
-# Display and save alerts
-send_alert() {
-    local message="$1"
-    local alert_time
+if ! flock -n 9; then
+    echo "Monitor is already running."
+    exit 1
+fi
 
-    alert_time=$(date '+%Y-%m-%d %H:%M:%S')
+touch "$ALERTS" || exit 1
 
-    echo "ALERT: $message"
-
-    if ! echo "$alert_time | $message" >> "$ALERTS"; then
-        echo "Error: Could not save alert." >&2
-        return 1
-    fi
-}
-
-# Remember active warnings
 declare -A ACTIVE
 
-# Alert only when a problem starts
-update_alert() {
-    local key="$1"
-    local is_bad="$2"
-    local message="$3"
+# Write alerts to screen and file
+send_alert() {
+    local message="$1"
+    local timestamp
 
-    if [[ "$is_bad" == "1" ]]; then
-        if [[ "${ACTIVE[$key]:-0}" != "1" ]]; then
-            if send_alert "$message"; then
-                ACTIVE[$key]=1
-            fi
-        fi
-    else
-        unset "ACTIVE[$key]"
-    fi
+    timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+
+    printf '%s | %s\n' "$timestamp" "$message" \
+        >> "$ALERTS" || return 1
+
+    echo "ALERT: $message"
 }
 
-# Check system readings against thresholds
+# Compare numeric readings with thresholds
+compare() {
+    awk -v x="$1" -v limit="$2" -v op="$3" '
+    BEGIN {
+        if(x !~ /^-?[0-9]+(\.[0-9]+)?$/)
+            print "NA"
+        else if(op=="high")
+            print (x>=limit)
+        else if(op=="low")
+            print (x<=limit)
+    }'
+}
+
+# Alert only when a condition becomes active
+update_alert() {
+    local key="$1"
+    local condition="$2"
+    local message="$3"
+
+    case "$condition" in
+        1)
+            if [[ "${ACTIVE[$key]:-0}" != "1" ]]; then
+                if send_alert "$message"; then
+                    ACTIVE[$key]=1
+                fi
+            fi
+            ;;
+        0)
+            if [[ "${ACTIVE[$key]:-0}" == "1" ]]; then
+                if send_alert "Recovery: $key returned to normal"; then
+                    unset "ACTIVE[$key]"
+                fi
+            fi
+            ;;
+    esac
+}
+
+# Read the latest real system measurements
 check_thresholds() {
-    local timestamp cpu memory disk load rx tx zombies
-    local row value
+    local row timestamp cpu memory disk load rx tx zombies temperature
 
     row=$(tail -n 1 "$HISTORY") || return 1
 
-    # Check CSV format
-    if ! awk -F',' 'NF != 8 {exit 1}' <<< "$row"; then
-        echo "Warning: Invalid CSV format." >&2
+    if ! awk -F',' 'NF!=9 {exit 1}' <<< "$row"; then
+        echo "Warning: Invalid CSV row."
         return 1
     fi
 
-    IFS=',' read -r timestamp cpu memory disk load rx tx zombies <<< "$row"
+    IFS=',' read -r timestamp cpu memory disk load rx tx zombies temperature <<< "$row"
 
-    # Validate the latest reading
-    if [[ ! "$timestamp" =~ ^[0-9]+$ ]] ||
-       [[ -z "$cpu" || -z "$memory" || -z "$disk" ||
-          -z "$load" || -z "$rx" || -z "$tx" || -z "$zombies" ]]; then
-        echo "Warning: Invalid CSV reading." >&2
-        return 1
-    fi
+    update_alert cpu \
+        "$(compare "$cpu" "$CPU_LIMIT" high)" \
+        "Tired: CPU usage is $cpu%"
 
-    # Validate percentage values
-    for value in "$cpu" "$memory" "$disk"; do
-        if [[ "$value" != "NA" ]]; then
-            if ! [[ "$value" =~ ^[0-9]+(\.[0-9]+)?$ ]] ||
-               ! awk -v x="$value" 'BEGIN {exit !(x >= 0 && x <= 100)}'; then
-                echo "Warning: Invalid percentage." >&2
-                return 1
-            fi
-        fi
-    done
+    update_alert load \
+        "$(compare "$load" "$LOAD_LIMIT" high)" \
+        "Tired: Load average is $load"
 
-    # CPU warning
-    if [[ "$cpu" != "NA" ]]; then
-        update_alert cpu \
-            "$(awk -v x="$cpu" -v l="$CPU_LIMIT" 'BEGIN {print (x >= l)}')" \
-            "Tired: CPU usage is $cpu%"
-    fi
+    update_alert memory \
+        "$(compare "$memory" "$MEMORY_LIMIT" high)" \
+        "Warning: Memory usage is $memory%"
 
-    # Load average warning
-    if [[ "$load" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
-        update_alert load \
-            "$(awk -v x="$load" -v l="$LOAD_LIMIT" 'BEGIN {print (x >= l)}')" \
-            "Tired: WSL load average is $load"
-    fi
+    update_alert disk \
+        "$(compare "$disk" "$DISK_LIMIT" low)" \
+        "Hungry: Disk free space is $disk%"
 
-    # Memory warning
-    if [[ "$memory" != "NA" ]]; then
-        update_alert memory \
-            "$(awk -v x="$memory" -v l="$MEMORY_LIMIT" 'BEGIN {print (x >= l)}')" \
-            "Warning: Memory usage is $memory%"
-    fi
+    update_alert zombies \
+        "$(compare "$zombies" "$ZOMBIE_LIMIT" high)" \
+        "Warning: $zombies zombie processes detected"
 
-    # Disk warning
-    if [[ "$disk" != "NA" ]]; then
-        update_alert disk \
-            "$(awk -v x="$disk" -v l="$DISK_LIMIT" 'BEGIN {print (x <= l)}')" \
-            "Hungry: Disk free space is $disk%"
-    fi
-
-    # Zombie process warning
-    if [[ "$zombies" =~ ^[0-9]+$ ]]; then
-        update_alert zombies \
-            "$(( 10#$zombies >= ZOMBIE_LIMIT ))" \
-            "Feverish: $zombies zombie processes detected"
+    if [[ "$temperature" == "NA" ]]; then
+        update_alert feverish \
+            "$(compare "$zombies" "$ZOMBIE_LIMIT" high)" \
+            "Feverish: $zombies zombie processes detected (CPU temperature unavailable)"
+    else
+        update_alert feverish \
+            "$(compare "$temperature" "$TEMP_LIMIT" high)" \
+            "Feverish: CPU temperature is $temperature C"
     fi
 }
 
-# Start automatic monitoring
+# Start continuous monitoring
 echo "===== Lumi Automatic Monitor ====="
-echo "Waiting $INTERVAL seconds between readings."
+echo "Username: $(whoami)"
+echo "Hostname: $(hostname)"
+echo "Collection interval: $INTERVAL seconds"
 echo "Press Ctrl+C to stop."
 
 while true; do
-    echo
-    echo "--------------------------------"
+    start=$SECONDS
 
-    if bash "$SCRIPT_DIR/system_info.sh"; then
+    echo
+    echo "----------------------------------------"
+
+    if bash "$DIR/system_info.sh" 9>&-; then
         check_thresholds
     else
-        echo "Warning: System collection failed." >&2
+        echo "Warning: Collection failed."
     fi
 
-    sleep "$INTERVAL"
+    elapsed=$((SECONDS-start))
+    remaining=$((INTERVAL-elapsed))
+
+    if (( remaining > 0 )); then
+        sleep "$remaining" 9>&-
+    fi
 done

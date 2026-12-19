@@ -1,0 +1,71 @@
+===== Final Recovery Validation =====
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+Thu Dec 17 06:35:09 PM EET 2026
+===== Disk Status =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        49G   12G   36G  24% /
+===== Current Prediction =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 1140
+Continuous window: 899 seconds
+
+Metric: Memory usage
+Historical baseline: 8.93
+Recent average: 9.02
+Current value: 9.00
+Trend per minute: 0.0116
+Predicted value: 9.36
+Threshold: 80.00
+Recent direction: -0.0201
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.04
+Recent average: 0.24
+Current value: 0.45
+Trend per minute: 0.0269
+Predicted value: 1.05
+Threshold: 8.00
+Recent direction: 0.2365
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 1.79
+Recent average: 3.44
+Current value: 2.83
+Trend per minute: 0.2188
+Predicted value: 10.00
+Threshold: 70.00
+Recent direction: -0.7920
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 70.22
+Recent average: 63.92
+Current value: 72.16
+Trend per minute: -0.8354
+Predicted value: 38.85
+Threshold: 20.00
+Recent direction: 10.4746
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+===== Real Worried Alert =====
+2026-12-17 18:31:52 | Worried: Disk free space may cross its threshold within 30 minutes.
+===== Latest Real Readings =====
+1797525263,1.01,9.00,72.16,0.38,180857,221463,0,NA
+1797525268,6.95,9.01,72.16,0.43,180857,221463,0,NA
+1797525273,3.32,9.00,72.16,0.39,180857,221463,0,NA
+1797525278,4.88,9.00,72.16,0.36,180857,221463,0,NA
+1797525283,2.55,9.00,72.16,0.33,181087,221923,0,NA
+1797525289,1.77,8.99,72.16,0.62,182071,222673,0,NA
+1797525293,1.78,9.00,72.16,0.57,182071,222673,0,NA
+1797525298,5.48,9.00,72.16,0.53,182071,222673,0,NA
+1797525303,1.26,8.99,72.16,0.49,182071,222673,0,NA
+1797525308,2.83,9.00,72.16,0.45,182071,222673,0,NA

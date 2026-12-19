@@ -1,0 +1,29 @@
+===== Lumi Senses Evidence =====
+Wed Dec 16 01:45:45 PM EET 2026
+shahdodaa
+shahdodaa-VirtualBox
+oracle
+===== Zombie Processes =====
+    PID    PPID STAT COMMAND
+  13808   13794 Z    xdg-terminal-ex
+===== Network Counters =====
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:   38785     450    0    0    0     0          0         0    38785     450    0    0    0     0       0          0
+enp0s3: 31794698   22297    0    0    0     0          0        10  1116586   15881    0    0    0     0       0          0
+===== Automatic Alerts =====
+2026-12-16 13:33:15 | Tired: CPU usage is 79.25%
+2026-12-16 13:36:18 | Warning: 1 zombie processes detected
+2026-12-16 13:37:36 | Tired: Load average is 8.30
+2026-12-16 13:37:41 | Recovery: load returned to normal
+===== Latest Readings =====
+1797421497,1.18,9.63,72.30,0.28,31793484,1115376,1,NA
+1797421502,1.01,9.63,72.30,0.26,31793484,1115376,1,NA
+1797421506,1.25,9.62,72.30,0.24,31793484,1115376,1,NA
+1797421512,1.25,9.63,72.30,0.22,31794174,1116296,1,NA
+1797421516,1.93,9.62,72.30,0.20,31794468,1116356,1,NA
+1797421522,1.49,9.62,72.30,0.18,31794468,1116356,1,NA
+1797421527,1.47,9.63,72.30,0.17,31794698,1116586,1,NA
+1797421533,1.80,9.64,72.30,0.16,31794698,1116586,1,NA
+1797421537,1.13,9.65,72.30,0.14,31794698,1116586,1,NA
+1797421542,6.38,9.65,72.30,0.13,31794698,1116586,1,NA

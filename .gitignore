@@ -1,13 +1,18 @@
 # Runtime files
 collector/history.csv
 collector/alerts.log
-
-# Temporary files
-*.tmp
-*~
+collector/history-backup-*.csv
 collector/monitor.lock
+
+# Brain runtime files
+brain/prediction.txt
+brain/monitor.lock
 
 # Generated GUI data
 web/status.json
 web/alerts.json
 web/prediction.json
+
+# Temporary files
+*.tmp
+*~
