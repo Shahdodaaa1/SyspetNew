@@ -132,6 +132,16 @@ read_cpu_temperature() {
 
 temperature=$(read_cpu_temperature)
 
+# Yara's contribution: Windows HWiNFO CPU temperature bridge
+# Used when the existing Linux temperature sensors are unavailable.
+if [[ "$temperature" == "NA" ]]; then
+    collector_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    bridge_temperature="$("$collector_dir/windows_temperature.sh")"
+    if [[ "$bridge_temperature" =~ ^-?[0-9]+([.][0-9]+)?$ ]]; then
+        temperature="$bridge_temperature"
+    fi
+fi
+
 # Validate percentages
 validate_percent() {
     awk -v x="$1" 'BEGIN {

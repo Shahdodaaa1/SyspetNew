@@ -1,172 +1,207 @@
-# SysPet – Lumi Design Document
+# SysPet - Lumi Design Document
 
-## Project Idea
+## 1. Project Idea
 
-Lumi is a little unicorn that lives inside our laptop.
+Lumi is a little unicorn that lives inside our computer.
 
-Its mood changes depending on the laptop's condition. Instead of looking only at system numbers, users can look at Lumi and understand what is happening.
+Its mood changes depending on how the system is doing. Instead of looking at many system numbers, users can look at Lumi and understand the computer's condition through her expressions.
 
-We use Bash and PowerShell to collect real system data. The collected data is used by the monitoring components, Brain, Guard Dog, and Lumi's dashboard.
+The project monitors system performance and security events. It collects system information, analyzes recent readings, predicts possible problems, and displays the results through Lumi's dashboard.
 
-The dashboard displays system information, alerts, predictions, and Lumi's current mood.
+The project consists of four main components:
 
-## A. Log Format
+- **Senses:** Collects system information.
+- **Brain:** Analyzes system readings and predicts possible problems.
+- **Face:** Displays Lumi, her moods, and the system information through a dashboard.
+- **Guard Dog:** Monitors security-related events and reports suspicious activity.
 
-We chose CSV because it is simple to read and easy to process using Bash and AWK.
+## 2. System Monitoring and Log Format
 
-Each row contains one system reading.
+The monitoring scripts use Bash inside the Ubuntu virtual machine running on VirtualBox.
 
-Fields in order:
+The collected readings are stored in `history.csv`.
 
-- Timestamp (epoch seconds)
-- CPU usage (%)
-- Memory usage (%)
-- Disk free (%)
-- Load average (1 minute)
-- Network received bytes
-- Network sent bytes
-- Zombie count
+Each CSV record contains nine fields:
 
-We use PowerShell through Bash to collect CPU, memory, C: drive space, and network statistics from Windows.
+1. Timestamp
+2. CPU usage (%)
+3. Memory usage (%)
+4. Free disk space (%)
+5. Load average
+6. Network received bytes
+7. Network sent bytes
+8. Number of zombie processes
+9. CPU temperature (°C)
 
-We collect load average and zombie processes from WSL.
+The monitoring scripts collect available system metrics from Linux. CPU temperature is collected through the temperature integration when a reading is available.
 
-The network values represent the total received and sent bytes from active physical network adapters.
+If a metric cannot be collected, its value is recorded as `NA` instead of using an inaccurate or simulated value.
 
-We use a comma to separate the values. If a reading is missing, we write `NA` instead of using a fake value.
+The timestamps are used to calculate monitoring intervals and analyze changes over time.
 
-## B. Thresholds
+## 3. Monitoring Thresholds and Testing
 
-We chose our starting limits and checked them during our experiments.
+The project uses thresholds to identify system conditions that may need attention.
 
-- CPU usage >= 70%: Lumi feels tired.
-- WSL load average >= 8.0: Lumi feels tired.
-- Memory usage >= 80%: Lumi gives a warning.
-- Disk free <= 20%: Lumi feels hungry.
-- Zombie count >= 1: Lumi feels feverish.
+### CPU Usage
 
-During our simple CPU test, CPU usage reached 43%.
+- CPU usage at or above 70% triggers a high CPU warning.
+- Normal CPU usage was tested before applying controlled CPU stress.
+- A controlled stress test reached 100% CPU usage and triggered the expected warning.
 
-We then used a controlled CPU test, where CPU usage reached 100% and the load average reached 11.75.
+### Load Average
 
-Our laptop has 16 logical processors, so we chose 8.0 as an early warning limit for the WSL load average.
+- A load average of 8.0 or higher triggers a warning.
+- The threshold was selected based on the virtual machine's 16 logical processors.
+- Testing showed a load average of 11.75 during stress.
+- A warning was also observed when the load average reached 8.52.
 
-We tested the load warning using real readings from our previous CPU test. The warning appeared at 8.52.
+### Memory Usage
 
-During our first memory test, we opened many programs, but memory usage only reached 55.07%.
+- Memory usage at or above 80% triggers a warning.
+- Normal memory usage was tested first.
+- A controlled test reached 80.15%, triggering the expected warning.
 
-We then performed a controlled memory test. Memory usage reached 80.15% and the warning worked.
+### Free Disk Space
 
-During our disk test, `fallocate` did not work, so we used `dd` to create a 1 GiB file.
+- Free disk space at or below 20% triggers the Hungry condition.
+- A disk-space test was performed using a temporary test file.
+- The `fallocate` command did not work as expected, so `dd` was used instead.
+- A 1 GiB test file was created and the change in free disk space was monitored.
+- The Hungry condition was tested using a temporary threshold of 55% during testing. The final threshold remained 20%.
 
-Free disk space decreased from 53.40% to 53.27% and increased to 53.37% after deleting the file.
+### Zombie Processes
 
-We also tested the Hungry alert using a temporary threshold of 55% in a separate copy of the monitor.
+- One or more zombie processes trigger a warning.
+- The count was tested when no zombie processes were present, when one was present, and after it returned to zero.
+- The expected alert was generated when a zombie process was detected.
 
-We kept the original disk limit at 20% because we want Lumi to warn us before the disk becomes nearly full.
+### CPU Temperature
 
-During our zombie test, the zombie count increased from 0 to 1. The Feverish alert appeared, and the count returned to 0 after the test.
+CPU temperature readings are included when the temperature source is available.
 
-We kept the zombie limit at 1.
+When the reading is unavailable, the system records `NA`. This prevents the project from displaying inaccurate temperature values.
 
-The monitor displays warnings on the screen and saves them in `alerts.log`. It does not repeat the same warning while the problem continues.
+Temperature collection and missing-reading behavior were tested separately.
 
-## C. Lumi's Personality
+### Alerts
 
-**Name:** Lumi
+When a threshold is crossed, the monitoring system generates an alert.
 
-**Creature:** Unicorn
+Alerts are displayed and saved in `alerts.log`. The system avoids repeatedly generating the same alert while the same condition continues.
 
-Lumi is a curious little unicorn that lives inside our laptop. It likes a healthy and quiet system.
+## 4. Lumi's Personality and Moods
 
-The dashboard displays Lumi using different facial expressions and images. Its mood changes according to system readings, security events, and Brain predictions.
+Lumi has seven moods. Each mood represents a different system condition or activity state.
 
-Lumi has seven moods:
+- **Happy:** The system is operating normally.
+- **Tired:** CPU usage or load average is high.
+- **Hungry:** Free disk space is low.
+- **Feverish:** Zombie processes are detected.
+- **Scared:** Guard Dog detects a security-related event.
+- **Worried:** Brain predicts a possible system threshold violation.
+- **Sleeping:** The system has had low activity for several minutes.
 
-- **Happy:** "Everything feels right!"
-- **Tired:** "My brain needs a break."
-- **Hungry:** "I need more space!"
-- **Feverish:** "Something feels wrong inside me."
-- **Scared:** "Wait, what was that?"
-- **Worried:** "I think trouble is coming."
-- **Sleeping:** "Just five more minutes..."
+The Face component uses the latest system readings, Brain predictions, and Guard Dog alerts to decide which mood to display.
 
-Lumi's habit is to take a nap when the system remains quiet for a few minutes.
+## 5. Extra Monitoring Metric: Zombie Processes
 
-## D. Extra Metric
+Zombie processes are processes that have finished execution but still have an entry in the process table because their parent process has not collected their exit status.
 
-We chose zombie processes as our extra metric instead of CPU temperature because we use WSL.
+The project monitors their number as an additional system metric.
 
-A zombie process is a process that has finished, but its parent has not collected its exit status.
+When at least one zombie process is detected, an alert is generated and Lumi changes to the Feverish mood.
 
-We use Bash, `ps`, and AWK to count zombie processes in WSL.
+The count is also included in the CSV history and dashboard.
 
-If we find one or more zombie processes, Lumi feels feverish and gives a warning.
+## 6. Dashboard and Health Report
 
-We chose this metric because it is related to process management, and we can measure it without installing extra tools.
+The Face dashboard displays Lumi's current mood and the latest system information.
 
-We created a temporary zombie process to test this feature.
+The dashboard includes:
 
-The monitor detected it, displayed the Feverish warning, and saved the alert.
-
-After the test, the zombie count returned to zero.
-
-## E. Report Layout
-
-We want our report to be simple and easy to read.
-
-The report will show:
-
-- Lumi's current mood.
-- Current system readings.
-- A chart of the last hour.
+- Lumi's current facial expression and mood.
+- Current CPU usage.
+- Current memory usage.
+- Free disk space.
+- Load average.
+- Network activity.
+- CPU temperature when available.
+- Number of zombie processes.
+- A chart showing recent system readings.
 - The last five alerts.
-- The prediction for the next 30 minutes.
-- The reason behind the prediction.
+- Brain's prediction for the next 30 minutes and its reason.
+- Security alerts from Guard Dog.
 
-We want users to understand what happened, what is happening now, and what might happen next.
+The health report summarizes the current system condition and highlights metrics that have crossed their thresholds.
 
-## F. Brain Design
+## 7. Brain Design and Prediction
 
-We chose Linear Regression because it uses the direction of recent readings to estimate future system conditions.
+The Brain component uses Linear Regression to analyze recent system readings and predict possible system conditions.
 
-The Brain calculates normal averages from historical readings within the safe limits.
+It uses a recent 15-minute history to estimate system readings 30 minutes ahead.
 
-It uses the last 15 minutes of history to predict the system condition 30 minutes ahead.
+For a prediction to be made:
 
-We require at least five valid readings covering five continuous minutes. The maximum allowed gap between valid readings is 60 seconds.
+- At least five valid readings are required.
+- The readings must cover at least five minutes.
+- The maximum allowed gap between readings is 60 seconds.
 
-The Brain uses the same CPU, memory, disk, and load thresholds as the collector.
+The prediction checks the configured thresholds for CPU usage, memory usage, free disk space, and load average. Valid temperature readings are also handled when available.
 
-If a predicted value reaches its warning limit, the Brain returns Worried and explains the reason.
+Missing values are ignored rather than treated as real measurements.
 
-If all four metrics have sufficient data and no risk is predicted, it returns Happy.
+The prediction has three possible outcomes:
 
-If there is insufficient data and no predicted risk, it returns Unknown.
+- **Worried:** A possible threshold violation is predicted.
+- **Happy:** No threshold violation is predicted.
+- **Unknown:** There is not enough valid data to make a prediction.
 
-Missing values are ignored instead of being treated as zero.
+Predictions are estimates based on recent trends. Sudden changes that happen after the prediction cannot always be anticipated.
 
-The prediction is an estimate and may not detect sudden changes in system activity.
+## 8. Monitoring Interval
 
-## G. Monitoring Interval
+The monitoring script is configured to collect readings every five seconds.
 
-The collector waits five seconds after each collection cycle.
+The actual interval may be longer depending on how long the system commands take to complete.
 
-The actual time between readings is longer because PowerShell needs time to collect Windows system data.
+The timestamps in the CSV file are used to determine the actual time between readings. The Brain component also uses these timestamps when analyzing historical data.
 
-The Brain uses the recorded timestamps instead of assuming that every reading is exactly five seconds apart.
+## 9. Implementation Responsibilities
 
-## H. Implementation Responsibilities
+### Yaraaa - Face and Guard Dog
 
-**Yaraaa – Face and Guard Dog**
+- Designed and implemented the Face dashboard.
+- Designed and added all seven Lumi facial expressions.
+- Developed the HTML, CSS, and JavaScript used by the dashboard.
+- Connected the dashboard to live system data.
+- Implemented the mood-changing logic.
+- Added the Sleeping mood based on low system activity continuing for several minutes.
+- Connected Brain predictions to Lumi's Worried mood.
+- Improved the dashboard layout, speech bubble, and visual appearance.
+- Added sound effects when Lumi's mood changes.
+- Implemented the Guard Dog security monitoring component.
+- Connected Guard Dog security alerts to the dashboard and Lumi's reactions.
+- Tested the Face and Guard Dog components and their integration with the other project components.
 
-- Designed all seven Lumi facial expressions.
-- Implemented the Face interface and connected it to live system data.
-- Implemented Lumi's mood-changing logic.
-- Worked on the Guard Dog security monitoring component.
-- Integrated security alerts with Lumi's reactions.
+### Shahdd - Senses and Brain
 
-**Shahdd – Senses and Brain**
+- Implemented the Senses monitoring scripts using Bash.
+- Collected CPU, memory, disk, load average, network, and zombie process information.
+- Worked on CPU temperature collection and its integration.
+- Added handling for unavailable temperature readings using `NA`.
+- Implemented the Brain prediction component using Linear Regression.
+- Developed prediction, threshold, and alert logic.
+- Tested system monitoring under different conditions.
+- Tested predictions, automatic alerts, and recovery behavior.
+- Added and updated testing evidence, including screenshots, logs, and CSV records.
 
-- Worked on the Senses component for system data collection.
-- Worked on the Brain component for analyzing historical data and predicting future system conditions.
+## 10. How We Used AI
+
+We used AI tools such as ChatGPT and Claude as assistants during development.
+
+We used them to understand requirements, explain code, debug errors, explore possible solutions, and improve the project.
+
+We reviewed the suggestions instead of relying on generated solutions without checking them. We tested the code, modified it when necessary, and kept the solutions that matched the project requirements and actual testing results.
+
+The final implementation reflects our own decisions, modifications, integration work, and testing.

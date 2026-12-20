@@ -1,93 +1,91 @@
-# AI Log
+# AI Usage Log
 
-## 11 December 2026
+**Tools:** ChatGPT and Claude.
 
-Tools: ChatGPT and Claude
+**Period:** December 2026.
 
-### What I asked
+## 1. Face and Guard Dog — Yaraaa
 
-- How to understand the project requirements and where to start.
-- How to organize my work and follow the correct steps.
-- Help with difficult parts of the code.
-- How to solve errors and test my work.
-- Whether my work was correct and matched the requirements.
+### What I Asked
 
-### What I kept
+- Help me understand the project requirements and organize my work.
+- Explain HTML, CSS, JavaScript, and Bash code that I did not understand.
+- Help implement the Face dashboard and connect it to live system data.
+- Help design Lumi's facial expressions, moods, and visual appearance.
+- Help implement the logic behind Lumi's mood changes.
+- Help implement the Guard Dog security monitoring component.
+- Help fix errors and understand why they happened.
+- Suggest improvements to the interface and user experience.
+- Review the code and help test the integration with the other components.
 
-- The suggested project plan.
-- AI-generated code for difficult technical parts.
-- Solutions to coding problems.
-- Suggestions for improving the code.
-- Methods for testing and verifying the results.
+### What I Kept
 
-### What I changed
+- Useful code suggestions for the Face dashboard and Guard Dog.
+- Solutions to coding problems and integration errors.
+- Suggestions for improving Lumi's interface and behavior.
+- Ideas for connecting system conditions and security events to Lumi's moods.
+- Testing methods and debugging suggestions.
 
-- Modified parts of the code based on my test results.
-- Improved the monitoring and alert logic.
-- Added a load average threshold while keeping the original thresholds.
-- Simplified the code and documentation where needed.
+### What I Did Not Keep
 
-### How I used AI
+- Suggestions that did not match the project requirements.
+- Code that did not work correctly during testing.
+- Design suggestions that did not fit the project's purpose.
+- Solutions that added unnecessary complexity.
 
-I used ChatGPT for guidance, coding assistance and solving technical problems. I used Claude to review my work, suggest improvements and check if I was following the project requirements correctly.
+### What I Changed
 
-I tested the code on my own laptop, checked the results and saved the actual evidence.
-## Brain Development
+- Modified the suggested code to match the actual project structure.
+- Designed and added all seven Lumi facial expressions.
+- Connected the Face dashboard to live system data.
+- Implemented the mood-changing logic based on system readings and Brain predictions.
+- Added the Sleeping mood based on low system activity continuing for several minutes.
+- Improved the dashboard layout, visual appearance, and speech bubble.
+- Added sound effects when Lumi's mood changes.
+- Implemented and tested the Guard Dog security monitoring component.
+- Connected security alerts to the dashboard and Lumi's reactions.
+- Tested and adjusted the integration between Face, Guard Dog, Senses, and Brain.
 
-Date: December 11, 2026
+## 2. Senses and Brain — Shahdd
 
-### ChatGPT
+### What I Asked
 
-I asked ChatGPT to help me build the prediction script using Bash and AWK.
+- Help writing and improving the Senses and Brain code.
+- Explain Linux commands and code that I did not understand.
+- Help fix errors and understand why they happened.
+- Suggest alternative solutions when something did not work.
+- Help implement system monitoring, predictions, and automatic alerts.
+- Help design and perform real system stress tests.
+- Review the code and check the logic using Claude.
 
-I kept the linear regression method, normal baseline calculation and threshold comparison.
+### What I Kept
 
-I tested the script using real readings from my laptop and saved the results.
+- Useful Bash code and Linux monitoring commands.
+- Prediction, threshold, and alert logic.
+- Error-handling and debugging suggestions.
+- Testing and validation methods.
 
-### Claude
+### What I Did Not Keep
 
-I used Claude to review the prediction method and identify possible problems.
+- PowerShell, Python, and LibreHardwareMonitor.
+- Solutions that did not match the project requirements.
+- Suggestions that did not work during actual testing.
+- Simulated or inaccurate system readings.
 
-I kept the suggestions to use a longer trend window, require enough recent readings and handle missing values.
+### What I Changed
 
-### Changes and Testing
+- Migrated from WSL to VirtualBox according to the project requirements.
+- Adapted the monitoring and prediction code based on actual testing.
+- Used Bash to collect real system metrics inside the Linux virtual machine.
+- Handled unavailable CPU temperature readings using `NA` instead of inaccurate values.
+- Tested CPU, memory, disk, network, load average, and zombie process monitoring.
+- Tested predictions, automatic alerts, and recovery conditions.
+- Added and updated testing evidence, including screenshots, logs, and CSV records.
 
-I updated the script to use a 15-minute trend window and require at least five minutes of continuous data.
+## 3. Shared AI Usage — Yaraaa and Shahdd
 
-I added a maximum reading gap of 60 seconds to avoid using disconnected readings in the same trend.
+We used AI tools such as ChatGPT and Claude as assistants during development.
 
-I tested the Brain during normal usage, CPU stress and recovery.
+We did not rely on generated solutions without reviewing them. We checked the suggestions, tested the code, and modified the parts that needed changes to match the project requirements and actual results.
 
-I also tested historical readings, missing files and insufficient data.
-
-I documented the results and limitations instead of assuming that every prediction would be accurate.
-
-## Face and Guard Dog Development
-
-Date: December 2026
-
-### ChatGPT
-
-I used ChatGPT to understand the Face and Guard Dog requirements and get help implementing my assigned components.
-
-For the Face component, I asked for help with:
-
-- Designing Lumi's seven facial expressions.
-- Connecting the face interface to live system readings.
-- Implementing mood-changing conditions.
-- Displaying system information and alerts on the dashboard.
-- Improving the layout and fixing JavaScript and CSS issues.
-
-For the Guard Dog component, I asked for help with:
-
-- Understanding the security monitoring script.
-- Explaining Bash commands and fixing errors.
-- Testing security alerts and checking their integration with Lumi.
-
-### Changes and Testing
-
-I reviewed the suggested changes and tested the implementation on my Ubuntu VirtualBox environment.
-
-I adjusted the code based on the actual test results and checked that Lumi reacted correctly to system conditions and security events.
-
-I also checked the dashboard and saved screenshots and testing evidence.
+The final implementation was based on our own decisions, modifications, and testing.

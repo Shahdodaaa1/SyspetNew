@@ -593,7 +593,7 @@
       bubble.textContent = "Wrong password? WRONG HUMAN!";
     }
     else if (
-      message.includes("NEW PORT") ||
+      message.includes("NEW PORT") || message.includes("NEW LISTENING PORT") ||
       message.includes("PORT DETECTED")
     ) {
       bubble.textContent = "A new port? Did we invite someone?";

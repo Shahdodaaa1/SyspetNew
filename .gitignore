@@ -16,3 +16,14 @@ web/prediction.json
 # Temporary files
 *.tmp
 *~
+
+# Guard Dog runtime files
+guard/file_hashes.txt
+guard/process_baseline.txt
+guard/ports_baseline.txt
+guard/guard_alerts.log
+web/guard_alerts.json
+
+# Backup files
+*.bak
+*.backup
