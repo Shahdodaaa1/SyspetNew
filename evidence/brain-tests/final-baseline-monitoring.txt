@@ -1,0 +1,22 @@
+Sun Dec 20 02:39:52 PM EET 2026
+===== RUNNING MONITORS =====
+33885 bash collector/monitor.sh
+33973 bash brain/monitor.sh
+===== BASELINE READINGS =====
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797770339,1.20,10.23,72.01,0.09,2345950,489555,0,45.00
+1797770344,1.95,10.23,72.01,0.08,2345950,489555,0,46.00
+1797770353,0.18,10.25,72.01,0.07,2345950,489555,0,46.00
+1797770356,0.00,10.26,72.01,0.06,2345950,489555,0,46.00
+1797770363,0.00,10.26,72.01,0.06,2345950,489555,0,46.00
+1797770367,3.28,10.26,72.01,0.29,2345950,489555,0,46.00
+1797770373,0.46,10.26,72.01,0.27,2345950,489555,0,46.00
+1797770377,2.78,10.27,72.01,0.25,2345950,489555,0,46.00
+1797770382,3.50,10.27,72.01,0.47,2345950,489555,0,47.00
+1797770387,0.17,10.27,72.01,0.43,2345950,489555,0,47.00
+===== BRAIN =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 1861
+Continuous window: 89 seconds
+Prediction: Insufficient continuous history

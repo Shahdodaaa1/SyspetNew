@@ -1,0 +1,19 @@
+Controlled Memory Stress Test - 20 December 2026
+
+Command:
+stress-ng --vm 1 --vm-bytes 4G --vm-keep --timeout 30s
+
+Before stress: 18.19%
+During stress: 46.20%
+After stress: 19.72%
+
+Memory threshold: 80%
+No memory alert was triggered.
+
+Actual history readings:
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797775572,6.19,18.19,71.77,0.67,28491728,3059039,0,49.00
+1797775574,18.13,26.33,71.77,0.67,28491881,3059192,0,50.00
+1797775615,2.03,45.93,71.77,2.89,28492922,3060169,1,49.00
+1797775615,2.03,46.20,71.77,2.89,28492922,3060169,0,49.00
+1797775617,1.66,19.72,71.77,4.34,28492922,3060169,0,49.00

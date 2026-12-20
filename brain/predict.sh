@@ -148,7 +148,6 @@ END {
         if(c==5 && predicted<0)
             predicted=0
 
-        evaluated++
 
         printf "Historical baseline: %.2f\n",normal
         printf "Recent average: %.2f\n",average
@@ -169,6 +168,8 @@ END {
             continue
         }
 
+        evaluated++
+        projected_risk=risk
         shorttrend=latesum/latecount-earlysum/earlycount
         printf "Recent direction: %.4f\n",shorttrend
 
@@ -181,7 +182,10 @@ END {
             worried=1
             printf "Reason: %s may cross its threshold within 30 minutes.\n",name[c]
         } else {
-            print "Reason: No predicted threshold crossing."
+            if(projected_risk)
+                print "Reason: Predicted threshold crossing not confirmed by recent trend."
+            else
+                print "Reason: No predicted threshold crossing."
         }
     }
 

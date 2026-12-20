@@ -1,0 +1,56 @@
+===== Brain Missing Temperature Test =====
+Sun Dec 20 04:18:13 PM EET 2026
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+===== Prediction With Missing Temperature =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 2818
+Continuous window: 897 seconds
+
+Metric: Memory usage
+Historical baseline: 18.64
+Recent average: 19.24
+Current value: 19.26
+Trend per minute: 0.0805
+Predicted value: 21.66
+Threshold: 80.00
+Recent direction: 0.0767
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 1.11
+Recent average: 0.81
+Current value: 0.72
+Trend per minute: -0.0409
+Predicted value: 0.00
+Threshold: 8.00
+Recent direction: 0.3472
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 5.65
+Recent average: 6.47
+Current value: 3.27
+Trend per minute: 0.1098
+Predicted value: 9.76
+Threshold: 70.00
+Recent direction: -5.5814
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 71.77
+Recent average: 71.76
+Current value: 71.76
+Trend per minute: -0.0011
+Predicted value: 71.73
+Threshold: 20.00
+Recent direction: -0.0000
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+Exit code: 0

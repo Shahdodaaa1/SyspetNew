@@ -113,15 +113,9 @@ check_thresholds() {
         "$(compare "$zombies" "$ZOMBIE_LIMIT" high)" \
         "Warning: $zombies zombie processes detected"
 
-    if [[ "$temperature" == "NA" ]]; then
-        update_alert feverish \
-            "$(compare "$zombies" "$ZOMBIE_LIMIT" high)" \
-            "Feverish: $zombies zombie processes detected (CPU temperature unavailable)"
-    else
-        update_alert feverish \
-            "$(compare "$temperature" "$TEMP_LIMIT" high)" \
-            "Feverish: CPU temperature is $temperature C"
-    fi
+    update_alert feverish \
+        "$(compare "$temperature" "$TEMP_LIMIT" high)" \
+        "Feverish: CPU temperature is $temperature C"
 }
 
 # Start continuous monitoring

@@ -1,15 +1,12 @@
-k# Decision Log
+# Decision Log
 
 ## Project History
 
-4 December 2026:
-I started reading the project requirements and planning the first version.
-
-4-10 December 2026:
-I tested different system monitoring methods.
-
-11 December 2026:
-I started again with a new repository after learning from the problems in my first version.
+- 4 December: Started reading the project requirements.
+- 4-10 December: Tested different monitoring methods.
+- 11 December: Started working on the new repository.
+- 15 December: Moved from WSL to VirtualBox.
+- 20 December: Completed the latest Senses and Brain tests and collected evidence.
 
 ## My Responsibilities
 
@@ -17,132 +14,60 @@ I am responsible for the Senses and Brain parts of SysPet.
 
 ## Senses Decisions
 
-### 1. Monitoring Environment
-
-Options: Native Linux or WSL.
-
-Choice: WSL.
-
-Reason: I wanted to use Linux commands without changing my operating system.
-
-### 2. Data Collection
-
-Options: WSL readings only or Windows and WSL readings together.
-
-Choice: Bash and PowerShell together.
-
-Reason: I wanted Lumi to monitor my actual laptop, not only the WSL environment.
-
-### 3. Extra Metric
-
-Options: CPU temperature or zombie processes.
-
-Choice: Zombie processes.
-
-Reason: I use WSL and could not confirm the actual CPU temperature using PowerShell. Zombie processes are also related to our Operating Systems course.
-
-### 4. Log Format
+### 1. Log Format
 
 Options: CSV or JSON.
 
 Choice: CSV.
 
-Reason: It is simple to read and easy to process using Bash and awk.
+Reason: It is simple to read and easy to use with Bash and AWK.
 
-### 5. Missing Readings
+### 2. Missing Values
 
 Options: Zero or NA.
 
 Choice: NA.
 
-Reason: Zero can be a real reading. I do not want to show incorrect values when data is unavailable.
+Reason: Zero can be a real value, so we use NA when a reading is unavailable.
 
-### 6. Collection Speed
+### 3. CPU Temperature
 
-Options: Multiple PowerShell calls or one combined call.
+Options: Linux sensors or a host temperature bridge.
 
-Choice: One combined call.
+Choice: Use Linux sensors first and the host bridge when available.
 
-Reason: The original method was slow. Combining the calls reduced the collection time from about 22 seconds to about 10 seconds.
+Reason: VirtualBox does not provide direct access to the physical CPU temperature. The host bridge still needs instructor approval.
 
-### 7. CPU and Load Thresholds
+### 4. Alert Handling
 
-Options: CPU usage only or CPU usage and load average.
+Options: Repeat warnings or display them only when the system condition changes.
 
-Choice: Both. CPU limit of 70% and WSL load limit of 8.0.
+Choice: Display warnings and recovery messages when the condition changes.
 
-Reason: I wanted to detect high CPU usage and high WSL load. I chose the load limit after checking my stress test results.
-
-### 8. Alerts
-
-Options: Alert on every reading or only when a problem starts.
-
-Choice: Only when a problem starts.
-
-Reason: I do not want repeated warnings to fill the terminal and alerts.log.
-
-### 9. Disk Testing
-
-Options: fallocate or dd.
-
-Choice: dd.
-
-Reason: fallocate did not work on my project filesystem, so I used dd to create a real 1 GiB test file.
-
-### 10. Disk Alert Testing
-
-Options: Fill the disk or use a temporary threshold in a separate test.
-
-Choice: Use a temporary threshold.
-
-Reason: I did not want to fill my laptop's disk just to test a warning. I used real readings and kept the original threshold at 20%.
+Reason: To avoid repeated alerts.
 
 ## Brain Decisions
 
-### Decision 11: Prediction Method
+### 5. Prediction Method
 
-Options: Moving average or linear regression.
+Options: Moving averages or linear regression.
 
-Choice: Linear regression.
+Choice: Moving averages with trend extrapolation.
 
-Reason: I wanted to predict future values using the direction of recent readings, not just calculate their average.
+Reason: It is simple and helps us predict future system conditions.
 
-### Decision 12: Normal Behavior
-
-Options: Average all historical readings or average readings within safe limits.
-
-Choice: Average readings within safe limits.
-
-Reason: High stress readings could make abnormal system activity look normal.
-
-### Decision 13: Trend Window
+### 6. History Window
 
 Options: Five minutes or fifteen minutes.
 
-Choice: Fifteen minutes.
+Choice: Up to fifteen minutes of continuous readings.
 
-Reason: I wanted to use more recent readings instead of depending on a short period of system activity.
+Reason: To understand the system trend using more readings.
 
-### Decision 14: Time Gaps
+### 7. Recent Trend
 
-Options: Use all readings inside the trend window or use only continuous readings.
+Options: Use the predicted value only or also check the recent trend.
 
-Choice: Use continuous readings with a maximum gap of 60 seconds.
+Choice: Check both.
 
-Reason: I noticed that some readings were separated by long periods when the monitor was stopped. Using them together could produce a misleading trend.
-
-### Decision 15: Insufficient Data
-
-Options: Return Happy or return Unknown when there is not enough data and no identified risk.
-
-Choice: Unknown.
-
-Reason: I cannot assume that the system will be healthy without enough information.
-
-### Decision 16: Prediction Limits
-
-Options: Use calculated values directly or restrict them to valid ranges.
-
-Choice: Keep percentages between 0 and 100 and prevent negative predictions.
-
-Reason: CPU usage, memory usage and disk free percentages cannot exceed 100%. Load average is not a percentage, so it does not have the same upper limit.
+Reason: The system may already be recovering, so checking the recent trend helps avoid unnecessary warnings.

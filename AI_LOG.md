@@ -1,63 +1,35 @@
-# AI Log
+# AI Usage Log
 
-## 11 December 2026
+**Tools:** ChatGPT and Claude.
 
-Tools: ChatGPT and Claude
+**Period:** 4-20 December 2026.
 
-### What I asked
+## What I Asked
 
-- How to understand the project requirements and where to start.
-- How to organize my work and follow the correct steps.
-- Help with difficult parts of the code.
-- How to solve errors and test my work.
-- Whether my work was correct and matched the requirements.
+- Help writing and improving the Senses and Brain code.
+- Explain commands and code that I did not understand.
+- Help fix errors and understand why they happened.
+- Suggest different solutions when something did not work.
+- Review the code and check the logic using Claude.
 
-### What I kept
+## What I Kept
 
-- The suggested project plan.
-- AI-generated code for difficult technical parts.
-- Solutions to coding problems.
-- Suggestions for improving the code.
-- Methods for testing and verifying the results.
+- Useful code and monitoring commands.
+- Prediction and alert logic.
+- Error handling and testing suggestions.
 
-### What I changed
+## What I Did Not Keep
 
-- Modified parts of the code based on my test results.
-- Improved the monitoring and alert logic.
-- Added a load average threshold while keeping the original thresholds.
-- Simplified the code and documentation where needed.
+- PowerShell, Python and LibreHardwareMonitor.
+- Solutions that did not match the project requirements.
+- Suggestions that did not work during actual testing.
 
-### How I used AI
+## My Contribution
 
-I used ChatGPT for guidance, coding assistance and solving technical problems. I used Claude to review my work, suggest improvements and check if I was following the project requirements correctly.
+AI helped me a lot throughout the project, especially with coding, understanding difficult concepts and solving errors.
 
-I tested the code on my own laptop, checked the results and saved the actual evidence.
-## Brain Development
+I guided the AI based on the project requirements, asked for more explanations when I did not understand something, and used Claude to review some of the suggested solutions.
 
-Date: December 11, 2026
+I entered and ran the commands myself, tested the code, shared the actual results with AI and made changes based on those results.
 
-### ChatGPT
-
-I asked ChatGPT to help me build the prediction script using Bash and AWK.
-
-I kept the linear regression method, normal baseline calculation and threshold comparison.
-
-I tested the script using real readings from my laptop and saved the results.
-
-### Claude
-
-I used Claude to review the prediction method and identify possible problems.
-
-I kept the suggestions to use a longer trend window, require enough recent readings and handle missing values.
-
-### Changes and Testing
-
-I updated the script to use a 15-minute trend window and require at least five minutes of continuous data.
-
-I added a maximum reading gap of 60 seconds to avoid using disconnected readings in the same trend.
-
-I tested the Brain during normal usage, CPU stress and recovery.
-
-I also tested historical readings, missing files and insufficient data.
-
-I documented the results and limitations instead of assuming that every prediction would be accurate.
+All system readings and stress test results were collected from real system activity.

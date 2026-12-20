@@ -1,0 +1,23 @@
+===== Zombie Independence and Temperature Recovery =====
+Date: 2026-12-20
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+===== Missing Temperature Source Test =====
+LUMI_TEMP_BRIDGE=/nonexistent/temperature.csv
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797774163,1.61,12.85,71.81,0.18,23317984,2018617,0,NA
+1797774169,4.81,12.85,71.81,0.17,23317984,2018617,0,NA
+1797774173,0.75,12.87,71.81,0.40,23317984,2018617,5,NA
+1797774178,4.69,12.88,71.81,0.36,23317984,2018617,5,NA
+1797774186,1.23,12.88,71.81,0.31,23317984,2018617,5,NA
+1797774189,1.01,12.88,71.81,0.31,23317984,2018617,5,NA
+1797774194,2.77,12.90,71.81,0.28,23318444,2019375,5,NA
+1797774201,0.99,12.90,71.81,0.24,23318738,2019665,0,NA
+1797774205,2.50,12.91,71.81,0.22,23318738,2019665,0,NA
+===== Alerts and Recovery =====
+2026-12-20 15:42:53 | Warning: 5 zombie processes detected
+2026-12-20 15:43:21 | Recovery: zombies returned to normal
+===== Restored Temperature Readings =====
+1797774374,0.96,12.85,71.81,0.22,23320639,2030770,0,46.00
+1797774379,1.73,12.86,71.81,0.20,23320639,2030770,0,46.00
+1797774383,1.42,12.87,71.81,0.18,23320639,2030770,0,45.00

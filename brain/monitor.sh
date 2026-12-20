@@ -79,7 +79,7 @@ while true; do
         elif grep -qx \
             'Prediction: No upcoming threshold crossing detected' \
             "$PREDICTION" &&
-            ! grep -q 'Insufficient recent trend confirmation' \
+            ! grep -Eq 'Insufficient recent trend confirmation|Insufficient valid readings' \
             "$PREDICTION"; then
 
             if (( ACTIVE == 1 )); then

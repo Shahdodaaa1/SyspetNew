@@ -1,99 +1,102 @@
-# SysPet Brain
+# Lumi Brain
 
 ## Purpose
 
-I built the Brain to predict the system condition 30 minutes ahead using real readings collected from my laptop.
+The Brain analyzes real system measurements collected inside Ubuntu running on VirtualBox.
 
-## How It Works
+It predicts possible threshold crossings within the next 30 minutes.
 
-The Brain uses Bash and AWK to read the CSV history created by the Senses branch.
+## Implementation
 
-It analyzes four metrics:
+- Bash and AWK.
+- Real CSV history collected by Senses.
+- Unix timestamps for time calculations.
+- No Python or PowerShell.
+- Missing measurements are stored as NA, not zero.
+- Historical and recent averages are used to predict future system conditions.
 
-- Windows CPU usage
-- Windows memory usage
-- Windows disk free space
-- WSL load average
+## Prediction Algorithm
 
-## Normal Baseline
-
-The Brain calculates the average of historical readings that are within the safe limits.
-
-It compares the predicted values with these averages to explain how the expected system condition differs from normal behavior.
-
-## Prediction Method
-
-I used linear regression to calculate the recent trend and estimate future values.
-
-- Prediction horizon: 30 minutes
-- Trend window: 15 minutes
-- Minimum readings: 5
-- Minimum continuous duration: 5 minutes
-- Maximum gap between valid readings: 60 seconds
-
-The Brain ignores missing values instead of treating them as zero.
+1. Read and validate the CSV history.
+2. Select up to 15 minutes of continuous readings.
+3. Calculate a historical baseline.
+4. Calculate the recent 5-minute average.
+5. Calculate the trend using actual timestamps.
+6. Extrapolate the trend over 30 minutes.
+7. Compare predicted values against thresholds.
+8. Check the recent trend to confirm the predicted risk.
+9. Display Worried when the predicted risk is confirmed.
+10. Explain the reason for each prediction.
 
 ## Thresholds
 
-- CPU usage: 70% or higher
-- Memory usage: 80% or higher
-- Disk free space: 20% or lower
-- WSL load average: 8.0 or higher
+| Metric | Threshold |
+|---|---|
+| CPU usage | 70% |
+| Memory usage | 80% |
+| Disk free space | 20% |
+| Load average | 8.0 |
+| CPU temperature | 70 C |
 
-## Prediction Results
+## Error Handling
 
-Happy: No threshold violations are predicted, and all four metrics have sufficient data.
+- Missing measurements are represented as NA.
+- Invalid CSV headers are rejected.
+- Missing and empty history files are handled.
+- Insufficient history is reported.
+- At least six valid readings and five minutes of continuous history are required for prediction.
+- Recording gaps exceeding 60 seconds are excluded from the continuous prediction window.
+- Percentage predictions are limited to 0-100%.
+- Load average predictions cannot be negative.
+- The Brain continues using available metrics when CPU temperature is missing.
+- Recovery alerts are delayed when there is insufficient data to confirm recovery.
 
-Worried: At least one predicted value crosses its threshold.
+## Automatic Monitoring
 
-Unknown: There is not enough recent data for a complete prediction, and no risk has been identified.
+Start Senses in the first terminal:
 
-## How to Run
+    bash collector/monitor.sh
 
-From the project directory:
+Start Brain in the second terminal:
 
-```bash
-bash collector/monitor.sh
-```
+    bash brain/monitor.sh
 
-Keep the monitor running for at least six minutes.
+The Brain updates approximately every 5 seconds.
 
-Open another terminal in the project directory and run:
+The latest prediction is stored in:
 
-```bash
-bash brain/predict.sh
-```
+    brain/prediction.txt
 
-The Brain can also analyze a saved CSV file:
+Worried alerts and recovery messages are stored in:
 
-```bash
-bash brain/predict.sh path/to/history.csv
-```
+    collector/alerts.log
 
-## Testing
+The same Worried alert is not repeated while the predicted risk continues.
 
-I tested the Brain during normal laptop usage and real CPU stress.
+## Test Results
 
-During normal usage, the final prediction was Happy.
+| Test | Result |
+|---|---|
+| Bash syntax | Passed |
+| Live prediction | Passed |
+| Automatic prediction updates | Passed |
+| Live Worried detection | Passed |
+| Worried recovery | Observed |
+| Error handling | Passed |
+| Missing temperature handling | Passed |
+| Senses and Brain integration | Passed |
 
-During CPU stress, the predicted CPU usage reached 100% and the predicted WSL load average reached 23.81. The Brain returned Worried and explained both risks.
+Live predictions used real measurements. Temporary test files were used only to validate error handling and missing data.
 
-I also tested missing files, missing values, insufficient data, historical data and large time gaps during development.
+Evidence is available in:
 
-The test results are saved in evidence/brain-tests/.
+    evidence/brain-tests/
 
 ## Limitations
 
-The prediction is an estimate based on recent trends, not a guaranteed future result.
-
-Sudden changes in system activity cannot always be predicted.
-
-After stress ends, the Brain may continue to predict a risk because previous stress readings are still inside the trend window.
-
-The normal baseline is calculated from safe historical readings. It may include some readings collected during stress tests.
-
-Historical predictions are based on the latest recorded timestamp, not the current time.
-
-The Brain assumes that CSV readings are stored in chronological order.
-
-The first value displayed in each trend is the fitted value, not necessarily the latest actual reading.
+- VirtualBox cannot read the CPU temperature directly in our setup, so we use a connection to the host system. This method still needs instructor approval.
+- If a reading is unavailable, we use NA instead of zero.
+- The Brain predicts future system conditions based on current and historical readings. Predictions may change when system activity changes.
+- The historical average may include readings collected during stress tests.
+- Missing readings may delay recovery messages.
+- The latest recovery update and Face integration still need further testing.

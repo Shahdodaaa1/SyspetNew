@@ -80,7 +80,9 @@ END {print count+0}
 # 8. Real CPU temperature
 read_cpu_temperature() {
     local zone type raw hw name label input
+    local bridge modified now value
 
+    # Method 1: Linux thermal sensors
     for zone in /sys/class/thermal/thermal_zone*; do
         [[ -r "$zone/type" && -r "$zone/temp" ]] || continue
 
@@ -98,9 +100,9 @@ read_cpu_temperature() {
         esac
     done
 
+    # Method 2: Linux hardware sensors
     for hw in /sys/class/hwmon/hwmon*; do
         [[ -r "$hw/name" ]] || continue
-
         read -r name < "$hw/name" || continue
 
         case "$name" in
@@ -127,6 +129,49 @@ read_cpu_temperature() {
         esac
     done
 
+    # Method 3: Optional Windows host temperature bridge
+    bridge="${LUMI_TEMP_BRIDGE:-/media/sf_LumiBridge/temperature.csv}"
+
+    if [[ -r "$bridge" && -s "$bridge" ]]; then
+        modified=$(stat -c %Y "$bridge" 2>/dev/null)
+        now=$(date +%s)
+
+        if [[ "$modified" =~ ^[0-9]+$ ]] &&
+           (( now >= modified && now - modified <= 15 )); then
+
+            value=$(
+                {
+                    head -n 1 "$bridge"
+                    tail -n 5 "$bridge"
+                } | awk -F, '
+                NR==1 {
+                    fields=NF
+                    for(i=1;i<=NF;i++) {
+                        if($i ~ /^"CPU Package \[/) {
+                            c=i
+                            break
+                        }
+                    }
+                    next
+                }
+                (NF==fields || (NF==fields+1 && $NF=="")) && c>0 &&
+                $c ~ /^-?[0-9]+(\.[0-9]+)?$/ {
+                    temp=$c
+                }
+                END {
+                    if(temp!="")
+                        printf "%.2f\n",temp
+                }'
+            )
+
+            if [[ "$value" =~ ^-?[0-9]+(\.[0-9]+)?$ ]]; then
+                echo "$value"
+                return
+            fi
+        fi
+    fi
+
+    # Fallback: Temperature unavailable
     echo "NA"
 }
 
