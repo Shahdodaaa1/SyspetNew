@@ -1,0 +1,12 @@
+# Runtime files
+collector/history.csv
+collector/alerts.log
+
+# Temporary files
+*.tmp
+*~
+collector/monitor.lock
+collector/history-backup-*.csv
+
+brain/prediction.txt
+brain/monitor.lock

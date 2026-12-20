@@ -1,0 +1,21 @@
+===== Independent Zombie Test =====
+Date: 2026-12-20
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+===== Commands Used =====
+bash stress/zombie_test.sh
+bash collector/system_info.sh
+===== History Readings =====
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797774025,0.21,12.89,71.81,0.30,23315524,2014171,5,46.00
+1797774028,1.26,12.88,71.81,0.28,23315524,2015393,5,45.00
+1797774028,3.30,12.88,71.81,0.28,23315524,2015487,5,45.00
+1797774034,0.50,12.87,71.81,0.26,23315524,2016333,5,45.00
+1797774039,0.50,12.88,71.81,0.23,23316116,2016897,5,46.00
+1797774048,0.22,12.88,71.81,0.27,23316486,2016897,5,45.00
+1797774050,0.00,12.88,71.81,0.27,23316486,2016897,5,45.00
+1797774055,0.25,12.87,71.81,0.23,23316486,2016897,0,45.00
+1797774059,1.50,12.88,71.81,0.23,23316486,2016897,0,45.00
+===== Alerts and Recovery =====
+2026-12-20 15:40:25 | Warning: 5 zombie processes detected
+2026-12-20 15:40:55 | Recovery: zombies returned to normal

@@ -1,0 +1,60 @@
+Prediction Reason Validation - 20 December 2026
+Replay using real historical readings.
+
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 2200
+Continuous window: 521 seconds
+
+Metric: Memory usage
+Historical baseline: 9.52
+Recent average: 14.65
+Current value: 12.69
+Trend per minute: 1.1871
+Predicted value: 50.26
+Threshold: 80.00
+Recent direction: -2.3374
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 0.60
+Recent average: 2.58
+Current value: 0.37
+Trend per minute: 0.4575
+Predicted value: 16.30
+Threshold: 8.00
+Recent direction: -2.6095
+Reason: Predicted threshold crossing not confirmed by recent trend.
+
+Metric: CPU usage
+Historical baseline: 10.86
+Recent average: 15.92
+Current value: 0.20
+Trend per minute: 1.1724
+Predicted value: 51.09
+Threshold: 70.00
+Recent direction: -17.4310
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 71.54
+Recent average: 71.81
+Current value: 71.81
+Trend per minute: 0.0634
+Predicted value: 73.72
+Threshold: 20.00
+Recent direction: -0.0051
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Historical baseline: 46.21
+Recent average: 47.33
+Current value: 46.00
+Trend per minute: 0.2588
+Predicted value: 55.09
+Threshold: 70.00
+Recent direction: -1.8627
+Reason: No predicted threshold crossing.
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected

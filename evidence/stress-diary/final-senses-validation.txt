@@ -1,0 +1,61 @@
+===== Final Senses Validation =====
+Sun Dec 20 04:11:02 PM EET 2026
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+Virtualization: oracle
+===== Syntax Validation =====
+system_info.sh: PASSED
+monitor.sh: PASSED
+===== Final System Readings =====
+===== Lumi System Information =====
+Date: Sun Dec 20 16:11:04 EET 2026
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+Timestamp: 1797775864
+CPU Usage (%): 11.24
+Memory Usage (%): 18.17
+Disk Free (%): 71.77
+Load Average: 0.67
+Network RX (bytes): 28504363
+Network TX (bytes): 3085571
+Zombie Processes: 0
+CPU Temperature (C): 49.00
+Reading saved to history.csv
+===== Running Monitors =====
+4372 bash brain/monitor.sh
+28204 bash collector/monitor.sh
+===== Today's Alerts =====
+2026-12-20 13:45:10 | Feverish: CPU temperature is 78.00 C
+2026-12-20 13:45:16 | Recovery: feverish returned to normal
+2026-12-20 14:19:12 | Feverish: CPU temperature is 76.00 C
+2026-12-20 14:19:19 | Recovery: feverish returned to normal
+2026-12-20 15:04:55 | Tired: CPU usage is 72.82%
+2026-12-20 15:05:32 | Recovery: cpu returned to normal
+2026-12-20 15:05:56 | Tired: Load average is 20.58
+2026-12-20 15:08:38 | Recovery: load returned to normal
+2026-12-20 15:17:42 | Tired: CPU usage is 81.16%
+2026-12-20 15:17:48 | Recovery: cpu returned to normal
+2026-12-20 15:18:08 | Tired: CPU usage is 84.52%
+2026-12-20 15:18:43 | Recovery: cpu returned to normal
+2026-12-20 15:19:42 | Worried: Load average may cross its threshold within 30 minutes.
+2026-12-20 15:20:50 | Recovery: worried returned to normal
+2026-12-20 15:34:55 | Warning: 5 zombie processes detected
+2026-12-20 15:35:36 | Recovery: zombies returned to normal
+2026-12-20 15:40:25 | Warning: 5 zombie processes detected
+2026-12-20 15:40:55 | Recovery: zombies returned to normal
+2026-12-20 15:42:53 | Warning: 5 zombie processes detected
+2026-12-20 15:43:21 | Recovery: zombies returned to normal
+2026-12-20 15:53:30 | Tired: CPU usage is 90.71%
+2026-12-20 15:53:35 | Recovery: cpu returned to normal
+2026-12-20 15:53:56 | Tired: CPU usage is 80.00%
+2026-12-20 15:54:25 | Recovery: cpu returned to normal
+2026-12-20 15:54:27 | Worried: CPU usage may cross its threshold within 30 minutes.
+2026-12-20 15:54:35 | Tired: CPU usage is 77.99%
+2026-12-20 15:54:38 | Recovery: worried returned to normal
+2026-12-20 15:54:40 | Recovery: cpu returned to normal
+2026-12-20 15:54:43 | Worried: CPU usage may cross its threshold within 30 minutes.
+2026-12-20 15:55:19 | Feverish: CPU temperature is 80.00 C
+2026-12-20 15:55:25 | Recovery: feverish returned to normal
+2026-12-20 15:56:51 | Recovery: worried returned to normal
+2026-12-20 15:59:35 | Hungry: Disk free space is 18.61%
+2026-12-20 16:00:18 | Recovery: disk returned to normal

@@ -1,0 +1,11 @@
+Recovery Condition Test - 20 December 2026
+
+Testing the recovery condition using saved prediction results.
+
+===== evidence/brain-tests/final-brain-validation.txt =====
+Recovery condition: ALLOWED
+
+===== evidence/brain-tests/final-missing-temperature.txt =====
+Recovery condition: BLOCKED
+
+This test checks the recovery condition only.

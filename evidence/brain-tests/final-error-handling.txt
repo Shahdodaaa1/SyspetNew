@@ -1,0 +1,16 @@
+===== Final Brain Error Handling =====
+Sun Dec 20 04:15:03 PM EET 2026
+Username: shahdodaa
+Hostname: shahdodaa-VirtualBox
+===== TEST 1: MISSING HISTORY =====
+Brain: No history available.
+Exit code: 1
+===== TEST 2: EMPTY HISTORY =====
+Brain: No history available.
+Exit code: 1
+===== TEST 3: INSUFFICIENT REAL HISTORY =====
+Brain: Insufficient history.
+Exit code: 1
+===== TEST 4: INVALID CSV HEADER =====
+Brain: Invalid CSV header.
+Exit code: 1
