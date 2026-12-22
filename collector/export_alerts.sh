@@ -6,34 +6,49 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 INPUT="$SCRIPT_DIR/alerts.log"
 OUTPUT="$PROJECT_DIR/web/alerts.json"
 
-if [[ ! -f "$INPUT" ]]; then
-    echo '{"alerts":[]}' > "$OUTPUT"
-    exit 0
-fi
+awk '
+function escape_json(s) {
+    gsub(/\\/, "\\\\", s)
+    gsub(/"/, "\\\"", s)
+    gsub(/\t/, "\\t", s)
+    gsub(/\r/, "\\r", s)
+    return s
+}
 
-python3 - "$INPUT" "$OUTPUT" <<'PY'
-import json
-import sys
+NF {
+    lines[++count] = $0
+}
 
-input_file, output_file = sys.argv[1], sys.argv[2]
+END {
+    start = count - 4
+    if (start < 1) start = 1
 
-with open(input_file, "r", encoding="utf-8") as f:
-    lines = [line.strip() for line in f if line.strip()]
+    print "{\"alerts\":["
 
-alerts = []
-for line in lines[-5:]:
-    if " | " in line:
-        timestamp, message = line.split(" | ", 1)
-    else:
-        timestamp, message = "", line
+    first = 1
 
-    alerts.append({
-        "timestamp": timestamp,
-        "message": message
-    })
+    for (i = start; i <= count; i++) {
+        line = lines[i]
+        separator = index(line, " | ")
 
-with open(output_file, "w", encoding="utf-8") as f:
-    json.dump({"alerts": alerts}, f, indent=2)
-PY
+        if (separator > 0) {
+            timestamp = substr(line, 1, separator - 1)
+            message = substr(line, separator + 3)
+        } else {
+            timestamp = ""
+            message = line
+        }
 
-echo "Alerts exported successfully."
+        if (!first) print ","
+        printf "  {\"timestamp\":\"%s\",\"message\":\"%s\"}", \
+            escape_json(timestamp), escape_json(message)
+
+        first = 0
+    }
+
+    print ""
+    print "]}"
+}
+' "$INPUT" > "$OUTPUT"
+
+echo "Senses alerts exported successfully."

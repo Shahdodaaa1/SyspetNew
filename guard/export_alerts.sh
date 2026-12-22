@@ -6,33 +6,48 @@ PROJECT_DIR="$(dirname "$DIR")"
 INPUT="$DIR/guard_alerts.log"
 OUTPUT="$PROJECT_DIR/web/guard_alerts.json"
 
-python3 - "$INPUT" "$OUTPUT" <<'PY'
-import json
-import os
-import sys
+awk '
+function escape_json(s) {
+    gsub(/\\/, "\\\\", s)
+    gsub(/"/, "\\\"", s)
+    gsub(/\t/, "\\t", s)
+    gsub(/\r/, "\\r", s)
+    return s
+}
 
-input_file, output_file = sys.argv[1], sys.argv[2]
+NF {
+    lines[++count] = $0
+}
 
-alerts = []
+END {
+    start = count - 4
+    if (start < 1) start = 1
 
-if os.path.isfile(input_file):
-    with open(input_file, "r", encoding="utf-8") as f:
-        lines = [line.strip() for line in f if line.strip()]
+    print "{\"alerts\":["
+    first = 1
 
-    for line in lines[-5:]:
-        if " | " in line:
-            timestamp, message = line.split(" | ", 1)
-        else:
-            timestamp, message = "", line
+    for (i = start; i <= count; i++) {
+        line = lines[i]
+        separator = index(line, " | ")
 
-        alerts.append({
-            "timestamp": timestamp,
-            "message": message,
-            "source": "Guard Dog"
-        })
+        if (separator > 0) {
+            timestamp = substr(line, 1, separator - 1)
+            message = substr(line, separator + 3)
+        } else {
+            timestamp = ""
+            message = line
+        }
 
-with open(output_file, "w", encoding="utf-8") as f:
-    json.dump({"alerts": alerts}, f, indent=2)
+        if (!first) print ","
+        printf "  {\"timestamp\":\"%s\",\"message\":\"%s\",\"source\":\"Guard Dog\"}", \
+            escape_json(timestamp), escape_json(message)
 
-print("Guard Dog alerts exported successfully.")
-PY
+        first = 0
+    }
+
+    print ""
+    print "]}"
+}
+' "$INPUT" > "$OUTPUT"
+
+echo "Guard Dog alerts exported successfully."
