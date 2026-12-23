@@ -1,0 +1,29 @@
+# Runtime files
+collector/history.csv
+collector/alerts.log
+collector/history-backup-*.csv
+collector/monitor.lock
+
+# Brain runtime files
+brain/prediction.txt
+brain/monitor.lock
+
+# Generated GUI data
+web/status.json
+web/alerts.json
+web/prediction.json
+
+# Temporary files
+*.tmp
+*~
+
+# Guard Dog runtime files
+guard/file_hashes.txt
+guard/process_baseline.txt
+guard/ports_baseline.txt
+guard/guard_alerts.log
+web/guard_alerts.json
+
+# Backup files
+*.bak
+*.backup

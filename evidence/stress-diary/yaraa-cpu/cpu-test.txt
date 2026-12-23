@@ -1,0 +1,21 @@
+CPU Stress Diary - Yaraa
+
+Environment:
+- Username: yaraa
+- Hostname: YaraUbuntu
+- Operating System: Ubuntu running in VirtualBox
+
+Experiment:
+- Started a CPU load using: yes > /dev/null &
+- Process ID: 47352
+- Stopped the process after the test using: kill 47352
+
+Observed Results:
+- CPU usage reached 100%.
+- CPU usage reached the warning threshold of 70%.
+- Lumi changed to the Tired mood during the test.
+- After stopping the process, CPU usage returned to normal levels.
+
+Evidence:
+- cpu-stress-readings.csv: readings during the stress test.
+- cpu-recovery-readings.csv: readings after stopping the test.

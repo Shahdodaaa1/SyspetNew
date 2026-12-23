@@ -1,0 +1,51 @@
+===== Real Zombie Stress Test =====
+shahdodaa
+shahdodaa-VirtualBox
+Thu Dec 17 04:37:41 PM EET 2026
+===== Before Stress =====
+0
+===== Stress Started =====
+Thu Dec 17 04:37:47 PM EET 2026
+===== During Stress =====
+   4741    4739 Z+   sleep
+   4742    4739 Z+   sleep
+   4743    4739 Z+   sleep
+   4744    4739 Z+   sleep
+   4745    4739 Z+   sleep
+Zombie Count:
+5
+===== Collector Reading =====
+1797518271,18.34,9.27,72.23,0.60,124679,127064,5,NA
+1797518276,2.87,9.28,72.23,0.56,125203,127584,5,NA
+1797518281,9.11,9.28,72.23,0.51,125203,127584,5,NA
+===== Latest Alerts =====
+2026-12-16 13:37:36 | Tired: Load average is 8.30
+2026-12-16 13:37:41 | Recovery: load returned to normal
+2026-12-16 14:09:14 | Warning: 1 zombie processes detected
+2026-12-17 16:37:51 | Warning: 5 zombie processes detected
+2026-12-17 16:37:51 | Feverish: 5 zombie processes detected (CPU temperature unavailable)
+===== After Stress =====
+Thu Dec 17 04:38:28 PM EET 2026
+Zombie Count:
+0
+===== Matching Real History =====
+timestamp,cpu_percent,memory_percent,disk_free_percent,load_1m,network_rx_bytes,network_tx_bytes,zombie_count,cpu_temp_c
+1797518261,4.70,9.25,72.23,0.72,123989,126374,0,NA
+1797518265,8.09,9.26,72.23,0.66,123989,126374,0,NA
+1797518271,18.34,9.27,72.23,0.60,124679,127064,5,NA
+1797518276,2.87,9.28,72.23,0.56,125203,127584,5,NA
+1797518281,9.11,9.28,72.23,0.51,125203,127584,5,NA
+1797518287,6.59,9.28,72.23,0.47,125203,127584,5,NA
+1797518291,1.68,9.29,72.23,0.43,125203,127584,5,NA
+1797518298,4.78,9.30,72.23,0.40,125203,127584,0,NA
+1797518304,2.18,9.28,72.23,0.37,125203,127584,0,NA
+===== Final Alerts =====
+2026-12-16 13:33:15 | Tired: CPU usage is 79.25%
+2026-12-16 13:36:18 | Warning: 1 zombie processes detected
+2026-12-16 13:37:36 | Tired: Load average is 8.30
+2026-12-16 13:37:41 | Recovery: load returned to normal
+2026-12-16 14:09:14 | Warning: 1 zombie processes detected
+2026-12-17 16:37:51 | Warning: 5 zombie processes detected
+2026-12-17 16:37:51 | Feverish: 5 zombie processes detected (CPU temperature unavailable)
+2026-12-17 16:38:18 | Recovery: zombies returned to normal
+2026-12-17 16:38:18 | Recovery: feverish returned to normal

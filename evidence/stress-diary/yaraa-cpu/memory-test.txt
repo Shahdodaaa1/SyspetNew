@@ -1,0 +1,19 @@
+Memory Monitoring Test - Yaraa
+
+Environment:
+- Username: yaraa
+- Hostname: YaraUbuntu
+- Operating System: Ubuntu running in VirtualBox
+
+Experiment:
+- Recorded memory usage before and during normal application usage.
+- Used the free -h command for monitoring.
+
+Results:
+- Memory used remained approximately 2.1 GiB.
+- Available memory remained approximately 1.7 GiB.
+- No significant memory usage increase was observed.
+- No memory-related mood change was triggered.
+
+Conclusion:
+This was a normal memory monitoring test, not a controlled memory stress test.

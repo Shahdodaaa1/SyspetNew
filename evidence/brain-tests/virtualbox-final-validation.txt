@@ -1,0 +1,115 @@
+===== Brain Final Validation =====
+shahdodaa
+shahdodaa-VirtualBox
+Wed Dec 16 02:35:49 PM EET 2026
+===== Bash Syntax Check =====
+Predict: PASS
+Monitor: PASS
+===== Latest Real Readings =====
+1797424527,0.46,10.23,72.30,0.15,31850238,1271938,1,NA
+1797424530,0.93,10.21,72.30,0.15,31850238,1271938,1,NA
+1797424536,6.30,10.21,72.30,0.20,31850468,1272168,1,NA
+1797424540,1.44,10.19,72.30,0.20,31850532,1272228,1,NA
+1797424545,2.35,10.18,72.30,0.42,31850532,1272228,1,NA
+===== Live Prediction =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 639
+Continuous window: 357 seconds
+
+Metric: Memory usage
+Historical baseline: 9.97
+Recent average: 10.07
+Current value: 10.18
+Trend per minute: 0.0326
+Predicted value: 11.05
+Threshold: 80.00
+Recent direction: 0.1848
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 4.93
+Recent average: 0.85
+Current value: 0.42
+Trend per minute: -1.3560
+Predicted value: 0.00
+Threshold: 8.00
+Recent direction: -0.7933
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 5.26
+Recent average: 1.47
+Current value: 2.35
+Trend per minute: -1.2590
+Predicted value: 0.00
+Threshold: 70.00
+Recent direction: 0.2961
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.30
+Current value: 72.30
+Trend per minute: 0.0000
+Predicted value: 72.30
+Threshold: 20.00
+Recent direction: -0.0000
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
+===== Historical Prediction =====
+===== Lumi Brain =====
+Prediction horizon: 30 minutes
+Recorded samples: 121
+Continuous window: 564 seconds
+
+Metric: Memory usage
+Historical baseline: 10.20
+Recent average: 9.63
+Current value: 9.65
+Trend per minute: -0.1291
+Predicted value: 5.76
+Threshold: 80.00
+Recent direction: -0.0013
+Reason: No predicted threshold crossing.
+
+Metric: Load average
+Historical baseline: 2.96
+Recent average: 0.66
+Current value: 0.13
+Trend per minute: -0.5257
+Predicted value: 0.00
+Threshold: 8.00
+Recent direction: -0.5479
+Reason: No predicted threshold crossing.
+
+Metric: CPU usage
+Historical baseline: 7.82
+Recent average: 4.33
+Current value: 6.38
+Trend per minute: -0.7959
+Predicted value: 0.00
+Threshold: 70.00
+Recent direction: -3.0124
+Reason: No predicted threshold crossing.
+
+Metric: Disk free space
+Historical baseline: 72.30
+Recent average: 72.09
+Current value: 72.30
+Trend per minute: -0.0473
+Predicted value: 70.67
+Threshold: 20.00
+Recent direction: 0.2604
+Reason: No predicted threshold crossing.
+
+Metric: CPU temperature
+Status: Insufficient valid readings
+
+===== Final Prediction =====
+Prediction: No upcoming threshold crossing detected
